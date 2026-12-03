@@ -180,9 +180,10 @@ n)
  "Net:: zap_opyt" n
  "IPTU: buscar por cpf ([[https://trindade.centi.com.br/servicos/extratoimoveis][prefeitura]]) /[CALIFORNIA]/ +2026+" n
  "---" n
- "Net Faiçalville ([[http://sac.gigabytetelecom.com.br/] [gigabyte]]) e-mail: rmopolciv@gmail.com @ R@o536021" n
+ "Net Faiçalville ([[http://sac.gigabytetelecom.com.br/][gigabyte]]) e-mail: rmopolciv@gmail.com @ R@o536021" n
  "IPTU: 33214504460008 ([[https://tributos.goiania.go.gov.br/sistemas/scarr/asp/scarr50000f0.asp][prefeitura]]) /[FAIÇAL]/ +2026+" n
  "Água: 2072533-7 ([[https://agencia-virtual.saneago.com.br/segundaViaSimplificada][saneago]], [[https://www.go.gov.br/servicos/servico/emitir-segunda-via-da-fatura-de-agua-eou-esgoto][prefeitura]])" n
+ "LUZ: 10018728330" n
  "CEP:: 74350-390" n
  "CPF mama: 854.347.441-87" n
  "IPVA Spacefox OOD-4651 (Janeiro) +2026+" n
@@ -206,17 +207,17 @@ n)
  "|-----------+--------+--------+-------+--------+--------+------|" n
  "| *CARD*    | Open   | Close  | Cycle | Due    | Best   | Min. |" n
  "|-----------+--------+--------+-------+--------+--------+------|" n
- "| +cSTR +   | Mar/28 | Apr/27 |    31 | 23/mês | 24/mês | $41  |" n
- "| +TRST+    | Mar/22 | Apr/22 |    31 | 19/mês | 20/mês | $27  |" n
- "| +DSVR+    | Mar/07 | Apr/06 |    31 | 03/mês | 07/mês | $35  |" n
+ "| +cSTR+    | Mar/28 | Apr/27 |    31 | 23/mês | 24/mês | $41  |" n
+ "| +WFaR+    | Mar/07 | Apr/07 |    31 | 02/mês | 09/mês | $39  |" n
+ "| +DSVR +   | Mar/07 | Apr/06 |    31 | 03/mês | 07/mês | $35  |" n
  "| +COnV+    | Mar/18 | Apr/18 |    31 | 15/mês | 16/mês | $25  |" n
+ "| +TRST+    | Mar/22 | Apr/22 |    31 | 19/mês | 20/mês | $27  |" n
  "| +AMZ+     | Mar/26 | Apr/10 |    31 | 07/mês | 17/mês | $35  |" n
  "| +PPal+    | Mar/21 | Apr/21 |    31 | 17/mês | 26/mês | $29  |" n
  "| +COnQ+    | Mar/09 | Apr/09 |    31 | 03/mês | 10/mês | $25  |" n
- "| +WFar+    | Mar/07 | Apr/07 |    31 | 02/mês | 09/mês | $25  |" n
  "| +NuBk+    | Mar/01 | Apr/01 |    31 | 08/mês | 01/mês | R$   |" n
  "| +MPgo+    | Mar/14 | Apr/14 |    31 | 14/mês | 09/mês | R$   |" n
- "|---------+--------+--------+-------+--------+--------+------|" n n
+ "|---------+--------+--------+-------+--------+--------+--------|" n n
  "_NOTAS:_" n
  "*cSTR -- Jan/18/2027 Fim xx meses 0% APR (Purchases)!!*" n n
  "** FIXOS US/BR  [" (s month) "]" n n
@@ -229,14 +230,14 @@ n)
  "| USA Gas       |   41.90 | 1st week  | US    | +rich +    | SWAB |" n
  "| USA Agua      |   15.00 | 1st week  | US    | +rich +    | SWAB |" n
  "| USA Luz       |   55.30 | 1st week  | US    | +rich +    | SWAB |" n
- "| combust.      |   00.00 | $45/2sem  | US    | +1-2-3-4 + | CITI |" n
+ "| combust.      |   00.00 | $45/2sem  | US    | +1-2-3-4 + | COnQ |" n
  "| comes         |   00.00 | $157/2sem | US    | +1-2-3-4 + | EBT  |" n
- "| /cSTR/ [CC]   |   41.00 | 23/mês    | US    | +OK +      | CITI |" n
- "| /COnV/ [CC]   |   00.00 | 15/mês    | US    | +OK +      | COne |" n
+ "| /WFaR/ [CC]   |   41.00 | 23/mês    | US    | +OK +      | COne |" n
+ "| /DSVR/ [CC]   |   00.00 | 15/mês    | US    | +OK +      | COne |" n
  "|---------------+---------+-----------+-------+------------+------|" n
  "| *TOTAL*       |         |           |       |            |      |" n
  "|---------------+---------+-----------+-------+------------+------|" n
- "| net cali      |   99.90 | 21/mes    | BR    | +Nu/mes +  | Nu   |" n
+ "| net cali " (s month) " |   99.90 | 21/mes    | BR    | +Nu/mes +  | Nu   |" n
  "| agua cali     |   00.00 | 23/mes    | BR    | +Nu/mes +  | Nu   |" n
  "| luz cali " (s month) "| 00.00     | 30/mes | BR    | +Nu/mes +  | Nu   |" n
  "|---------------+---------+-----------+-------+------------+------|" n
@@ -263,6 +264,7 @@ n)
  "ins/net (current month) = SWAB , zelle rich" n n
  "_NOTAS:_" n
  "*cSTR -- Jan/18/2027 Fim xx meses 0% APR (Purchases)!!*" n
+ "*WFaR -- Sep/12/2028 Fim 21 meses 0% APR (Purchase/Transfer)!!*" n
  q)
 
 
@@ -320,33 +322,34 @@ n)
 ;;|---------------------+-----------+----------|
 
 (<tr-review
-"****** Trade " (p "#" number) ": " (p "TICKER" ticker) n
-"*Risk & Sizing (Checklist)*" n
-"- [ ] Contract price fits account management Ideal <= " (p "%" price) " ($10% acct size)" n
-"- [ ] Position sized strictly to max 2 contracts" n
-"- [ ] Spread visually validated before entry (Ask - Bid <= $0.05)" n n
+"******* Trade " (p "#" number) ": " (p "TICKER" ticker) n
+"******** Checklist" n
+"*Risk & Sizing*" n
 
-"*Entry & Exit Mechanics (Checklist)*" n
+"- [ ] Position size <= 15% of account & Hard Stop set at ~3% account risk" n
+"- [ ] Position sized strictly to max 3 contracts" n
+"- [ ] Spread visually validated before entry (Ask - Bid <= $0.03)" n n
+
+"*Entry & Exit Mechanics*" n
 "- [ ] Entry triggered by clear technical setup on underlying chart" n
-"- [ ] Mental Stop Loss based on the CHART (support loss or structure break)" n
+"- [ ] Hard Stop (OCO/Bracket) placed at the exact moment of entry, NO EXCEPTIONS!" n
 "- [ ] Gave it enough 'breathing room' for volatility without violating technical limits" n
-"- [ ] /Flatten/ triggered _MANUALLY_ the exact moment chart structure failed" n
-"- [ ] Exit executed without hesitation, hope, or praying for a reversal" n n
+"- [ ] Manual exit executed ONLY to secure profit /or/ if thesis structurally failed before the hard stop hit" n n
 
 "*Daily Routine & Limits*" n
-"- [ ] Attempt cycle respected (Max 3-5/Daily)" n
-"- [ ] Early quitting activated (profit target met)" n n
+"- [ ] Traded strictly inside working window (no early/late FOMO)" n
+"- [ ] Daily loss limit / 3% stop per trade respected" n n
 
 "*Performance Classification*" n
 "- [ ] System Win (Followed technical read and profited — FLAWLESS!)" n
-"- [ ] System Loss (Stopped out manually exactly where chart dictated — TOP EXEC!)" n
-"- [ ] Rule Break (Hesitated on stop, ignored chart failure, or blew sizing — GARBAGE!)" n n
+"- [ ] System Loss (Stopped out by Hard Stop or structural fail — TOP EXEC!)" n
+"- [ ] Rule Break (Moved/canceled stop, ignored chart failure, or blew sizing — GARBAGE!)" n n
 
 "*Psychology & Execution Audit*" n
 "1. Anxiety, rush to enter, or FOMO before order?" n
 "   - [ ] Yes" n
 "   - [ ] No" n
-"2. Hesitated on Flatten when technical/chart limit was lost?" n
+"2. Moved/canceled Hard Stop, or held partials on hope after structure failed?" n
 "   - [ ] Yes" n
 "   - [ ] No" n
 "3. Influenced by previous P/L (revenge/greed)?" n
@@ -361,7 +364,7 @@ n)
 "   - [ ] Personal" n
 "   - [ ] Mentor" n n
 
-"_Notes:_" n
+"******** Notes" n
 "/What worked well:/" n
 "1. " n n
 
@@ -369,8 +372,7 @@ n)
 "1. " n n
 
 "/Lesson:/" n
-"1. " n n)
-
+"1. " n)
 
 
 ;; =======================================================
@@ -726,3 +728,33 @@ n
 ;; |-------------------------+------------+----------------------------|
 ;; | CONSTRAINTS – Academics | <rule-uni- |                            |
 ;; |-------------------------+------------+----------------------------|
+
+
+
+
+(<wrk-rucking
+"*Rucking Table*" n
+"|----------+-----------+-------------+-------|" n
+"| Time (m) | Dist (km) | Weight (lb) | Notes |" n
+"|----------+-----------+-------------+-------|" n
+"|          |           |             |       |" n
+"|----------+-----------+-------------+-------|" n)
+
+(<wrk-chest
+"*Chest*" n
+"|-------------------+------+---------+----------|" n
+"| exercise          | reps | sets/lb | rest (s) |" n
+"|-------------------+------+---------+----------|" n
+"| (1) push-ups      |  200 | -       | 50s      |" n
+"|-------------------+------+---------+----------|" n
+"|                   |      |         |          |" n
+"|-------------------+------+---------+----------|" n
+"| (2) bench press   |  200 |         |          |" n
+"|-------------------+------+---------+----------|" n
+"|                   |      |         |          |" n
+"|                   |      |         |          |" n
+"|-------------------+------+---------+----------|" n
+"| *TOTALS* - push-ups |      | reps    |          |" n
+"| *TOTALS* - bench    |      | reps    |          |" n
+"| *TOTALS*            |      | reps    |          |" n
+"|-------------------+------+---------+----------|" n)

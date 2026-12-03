@@ -45,6 +45,7 @@
 (require 'my-man-to-org)
 (require 'my-dired-custom-delete)
 (require 'my-window-resizer)
+(require 'my-org-fold-blocks)
 
 ;; --- MUSK ---
 ;; open playing track cover art
@@ -804,10 +805,10 @@
 ;; Day Trading Log (Datetree)
        ("t" "Trade Log" entry
         (file+olp+datetree "~/Docs/10.Org/trading-log.org" "TRADING LOG (DATETREE)")
-        "***** Trades (U14164043 - DAY TRADE)
-  |---+-------+---------+------+---------------+----------+-----------------+-----------------+-----------+---------|
-  | # | Stock | Strike  | Cons | Time (In/Out) | Duration | Cost (Total)    | Sell (Total)    | P/L Final |     ROI |
-  |---+-------+---------+------+---------------+----------+-----------------+-----------------+-----------+---------|
+        "***** Trades (U14164043)
+  |---+-------+--------+------+-----+---------------+----------+--------------+--------------+-----------+-----|
+  | # | Stock | Strike | Cons | DTE | Time (In/Out) | Duration | Cost (Total) | Sell (Total) | P/L Final | ROI |
+  |---+-------+--------+------+-----+---------------+----------+--------------+--------------+-----------+-----|
 
   _Summary:_
   TOTAL P/L: 
@@ -818,10 +819,38 @@
   Highest Daily P/L: 
   Lowest Daily P/L:
 
-***** Trades (U27203796 - SWINGS)
-  |---+-------+---------+------+---------------+----------+-----------------+-----------------+-----------+---------|
-  | # | Stock | Strike  | Cons | Time (In/Out) | Duration | Cost (Total)    | Sell (Total)    | P/L Final |     ROI |
-  |---+-------+---------+------+---------------+----------+-----------------+-----------------+-----------+---------|
+***** Trades (U27203796)
+  |---+-------+--------+------+-----+---------------+----------+--------------+--------------+-----------+-----|
+  | # | Stock | Strike | Cons | DTE | Time (In/Out) | Duration | Cost (Total) | Sell (Total) | P/L Final | ROI |
+  |---+-------+--------+------+-----+---------------+----------+--------------+--------------+-----------+-----|
+
+  _Summary:_
+  TOTAL P/L: 
+  TOTAL ROI: 
+  Average Duration: 
+  Max Duration: 
+  Min Duration: 
+  Highest Daily P/L: 
+  Lowest Daily P/L: 
+
+***** Trades (VEST_01)
+  |---+-------+--------+------+-----+---------------+----------+--------------+--------------+------------|
+  | # | Stock | Strike | Cons  | Time (In/Out) | Duration | Cost (Total) | Sell (Total) | P/L Final | ROI |
+  |---+-------+--------+------+-----+---------------+----------+--------------+--------------+------------|
+
+  _Summary:_
+  TOTAL P/L: 
+  TOTAL ROI: 
+  Average Duration: 
+  Max Duration: 
+  Min Duration: 
+  Highest Daily P/L: 
+  Lowest Daily P/L: 
+
+***** Trades (uFunded)
+  |---+-------+--------+------+-----+---------------+----------+--------------+--------------+------------|
+  | # | Stock | Strike | Cons  | Time (In/Out) | Duration | Cost (Total) | Sell (Total) | P/L Final | ROI |
+  |---+-------+--------+------+-----+---------------+----------+--------------+--------------+------------|
 
   _Summary:_
   TOTAL P/L: 

@@ -1,88 +1,62 @@
 ;; -*- lexical-binding: t; -*-
-;;; my-dired-copy-paste.el --- cut/copy/paste files and directories in dired mode
-
-;; Copyrigth (C) 2011 Hidaka Uchida
-
-;; Author: Hidaka Uchida <hidaka.uchida@gmail.com>
-;; Version: 0.1
-;; Created: Jan 8 2011
-;; Keywords; dired, cut, copy, paste
-
-;; This program is free software; you can redistribute it and/or
-;; modify it under the terms of the GNU General Public License as
-;; published by the Free Software Foundation; either version 2, or (at
-;; your option) any later version.
-
-;; This program is distributed in the hope that it will be useful, but
-;; WITHOUT ANY WARRANTY; without even the implied warranty of
-;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
-;; General Public License for more details.
-
-;; You should have received a copy of the GNU General Public License
-;; along with GNU Emacs; see the file COPYING. If not, write to the
-;; Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
-
-;;; Commentary:
-;;
-;; my-dired-copy-paste.el enables you to cut/copy/paste files and directries in dired-mode.
-
-;;; Install:
-;;
-;; Put this file into your load-path and add the
-;; following expression to your ~/.emacs.
-;;
-;; (require 'my-dired-copy-paste)
-
-;;; Usage:
-;;
-;; In dired-mode,
-;;
-;;  M-x my-dired-copy-paste-do-cut   <C-c C-w>: Cut a file/dir on current line or all marked file/dir(s).
-;;  M-x my-dired-copy-paste-do-copy  <C-c C-c>: Copy a file/dir on current line or all marked file/dir(s).
-;;  M-x my-dired-copy-paste-do-paste <C-c C-y>: Paste cut/copied file/dir(s) into current directory.
-
-;;; Code:
+;;; my-dired-copy-paste.el --- Modern File Clipboard (Nuke Option)
 
 (require 'dired)
 
-(defvar my-dired-copy-paste-func nil)
-(defvar my-dired-copy-paste-stored-file-list nil)
+(defvar my-dired-clipboard nil)
+(defvar my-dired-clipboard-action nil)
 
-
+;;;###autoload
 (defun my-dired-copy-paste-do-cut ()
-  "In dired-mode, cut a file/dir on current line or all marked file/dir(s)"
+  "Store marked files for moving."
   (interactive)
-  (setq my-dired-copy-paste-stored-file-list (dired-get-marked-files)
-        my-dired-copy-paste-func 'rename-file)
-  (message
-   (format "%S is/are cut." my-dired-copy-paste-stored-file-list)))
+  (setq my-dired-clipboard (dired-get-marked-files nil nil nil t)
+        my-dired-clipboard-action 'cut)
+  (message "Cut %d item(s)" (length my-dired-clipboard)))
 
-
+;;;###autoload
 (defun my-dired-copy-paste-do-copy ()
-  "In dired-mode, copy a file/dir on current line or all marked file/dir(s)"
+  "Store marked files for copying."
   (interactive)
-  (setq my-dired-copy-paste-stored-file-list (dired-get-marked-files)
-        my-dired-copy-paste-func 'copy-file)
-  (message
-   (format "%S is/are copied." my-dired-copy-paste-stored-file-list)))
+  (setq my-dired-clipboard (dired-get-marked-files nil nil nil t)
+        my-dired-clipboard-action 'copy)
+  (message "Copied %d item(s)" (length my-dired-clipboard)))
 
-
+;;;###autoload
 (defun my-dired-copy-paste-do-paste ()
-  "In dired-mode, paste cut/copied file/dir(s) into current directory."
+  "Paste files and instantly rebuild the buffer to prevent Dirvish layout panics."
   (interactive)
-  (let ((stored-file-list nil))
-    (dolist (stored-file my-dired-copy-paste-stored-file-list)
-      (condition-case nil
-          (progn
-            (funcall my-dired-copy-paste-func stored-file (dired-current-directory) 1)
-            (push stored-file stored-file-list))
-        (error nil)))
-    (if (eq my-dired-copy-paste-func 'rename-file)
-        (setq my-dired-copy-paste-stored-file-list nil
-              my-dired-copy-paste-func nil))
-    (revert-buffer)
-    (message
-     (format "%d file/dir(s) pasted into current directory." (length stored-file-list)))))
+  (unless my-dired-clipboard
+    (user-error "Clipboard is empty!"))
 
+  (let* ((target-dir (file-name-as-directory (expand-file-name default-directory)))
+         (errors 0))
+
+    ;; 1. Perform the paste
+    (dolist (src my-dired-clipboard)
+      (let ((dest (expand-file-name (file-name-nondirectory src) target-dir)))
+        (condition-case err
+            (if (eq my-dired-clipboard-action 'cut)
+                (rename-file src dest t)
+              (if (file-directory-p src)
+                  (copy-directory src dest t t t)
+                (copy-file src dest t)))
+          (error
+           (setq errors (1+ errors))
+           (message "Failed on %s: %s" (file-name-nondirectory src) err)))))
+
+    ;; 2. Clear clipboard
+    (when (eq my-dired-clipboard-action 'cut)
+      (setq my-dired-clipboard nil
+            my-dired-clipboard-action nil))
+
+    ;; 3. THE NUKE OPTION
+    ;; Instantly replace the current buffer with a newly generated one.
+    ;; You already enabled 'dired-find-alternate-file in your base_cfg.org
+    (dired-find-alternate-file target-dir)
+
+    (if (> errors 0)
+        (message "Pasted with %d error(s)." errors)
+      (message "Successfully pasted into %s" target-dir))))
 
 (provide 'my-dired-copy-paste)

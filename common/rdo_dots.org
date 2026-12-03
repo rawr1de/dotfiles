@@ -830,6 +830,8 @@ wayland notification daemon configuration
       Mod+Alt+Space             hotkey-overlay-title="Keyboard Layout"     { spawn-sh "/home/rdo/.scripts/SH_kbd-layout-change.sh"; }
       Mod+h                     hotkey-overlay-title="Helper SYS Keybinds" { spawn "~/.scripts/SH_helper_binds_MAIN.sh"; }
       Mod+F5                     hotkey-overlay-title="Speech-to-Text"      { spawn "~/.scripts/wayland-dictation.sh"; }
+      // Mod+Ctrl+X, click window to force-kill, ESC to cancel
+      Mod+Ctrl+X { spawn "sh" "-c" "pid=$(niri msg -j pick-window | jq -r '.pid // empty'); [ -n \"$pid\" ] && kill -9 \"$pid\""; }
 
       // SCREENSHOT
       // ──────────────────────
@@ -1216,6 +1218,12 @@ wayland notification daemon configuration
   // noctalia theme (Niri follows it)
   include "noctalia.kdl"
 
+  // disable toggle-overview on mouse corner hovering
+  gestures {
+      hot-corners {
+          off
+      }
+  }
 #+end_src
 
 ***** input.kdl
@@ -1368,6 +1376,11 @@ input {
           default-column-width { proportion 0.35; }
       }
 
+  // Force Steam games to open maximized to edges
+  window-rule {
+      match app-id=r#"steam_app_\d+"#
+      open-maximized-to-edges true
+  }
 #+end_src
 
 **** ranger (terminal file manager)                               :common:
