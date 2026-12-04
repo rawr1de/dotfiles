@@ -723,6 +723,8 @@
           org-support-shift-select t
           org-hide-emphasis-markers t)
 
+    (setq org-modules (delete 'ol-gnus org-modules))
+
     (setq org-emphasis-alist
             '(("*" (:weight black))
               ("/" (:slant italic :foreground "goldenrod"))
