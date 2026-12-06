@@ -801,7 +801,7 @@ wayland notification daemon configuration
       Mod+2        hotkey-overlay-title="Brave"               { spawn "brave"; }
       Mod+7        hotkey-overlay-title="Fuzzel Clipboard"    { spawn-sh "cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"; }
       Mod+8        hotkey-overlay-title="Fuzzel Launcher"     { spawn "fuzzel"; }
-      # Mod+M        hotkey-overlay-title="Scratchpad (Emacs)"  { spawn-sh "env COLORTERM=truecolor kitty --class 'niri-scratchpad' -e emacsclient -s spad -t"; }
+      Mod+M        hotkey-overlay-title="Scratchpad (Emacs)"  { spawn "emacsclient" "-n" "-c" "-F" "((name . \"niri-scratchpad\") (title . \"niri-scratchpad\"))" "-e" "(my-spawn-scratchpad)"; }
       Mod+N        hotkey-overlay-title="Noctalia Bar Toggle" { spawn-sh "noctalia msg bar-toggle"; }
       Mod+P        hotkey-overlay-title="Song Playing Info"   { spawn-sh "emacsclient -a 'emacs --daemon --init-directory=/home/rdo/.dotfiles/common/emacs.d/' --eval '(my-emms-now-playing-popup)'"; }
       Mod+3        hotkey-overlay-title="htop"                { spawn "kitty" "-e" "htop"; }
