@@ -1,5 +1,5 @@
 ;;; --- WAYLAND SCRATCHPAD & CLIPBOARD LOGGER ---  -*- lexical-binding: t; -*-
-;; Spawns a floating scratchpad buffer. Committing (C-c C-c) copies the text
+;; Spawns a floating scratchpad buffer. Committing (C-c v) copies the text
 ;; to the Wayland clipboard, permanently logs it to ~/.emacs.d/.spad_hist,
 ;; and safely destroys the frame. Quick access to history via (C-c h).
 
@@ -18,8 +18,8 @@
 
 ;;; --- CORE FUNCTIONALITY ---
 
-
 (defun my-scratchpad-commit ()
+  "Copy scratchpad text to Wayland clipboard, log to history, and close frame."
   (interactive)
   (goto-char (point-min))
   (if (search-forward "---" nil t)
@@ -36,7 +36,18 @@
 
   (set-buffer-modified-p nil)
   (erase-buffer)
-  (save-buffers-kill-terminal))
+  (delete-frame))
+
+
+;;; --- HISTORY VIEWER ---
+
+(defun my-scratchpad-open-history ()
+  "Open the scratchpad history file in another window."
+  (interactive)
+  (let ((hist-file (expand-file-name ".spad_hist" user-emacs-directory)))
+    (if (file-exists-p hist-file)
+        (find-file-other-window hist-file)
+      (message "No scratchpad history entries yet."))))
 
 
 ;;; --- ENVIRONMENT CONSTRAINTS ---
