@@ -30,7 +30,6 @@ generates local .desktop files, for application launchers (Fuzzel, Rofi..)
 execute GUI/TUI/DAEMON apps and launch it (TUI are exec inside Kitty)
 
 ***** pacseek                                                       :TUI:
-
 *search pkg's on AUR*
 #+begin_src conf :tangle ~/.local/share/applications/pacseek.desktop :mkdirp yes
 [Desktop Entry]
@@ -45,7 +44,6 @@ Categories=System;
 #+end_src
 
 ***** network manager                                               :TUI:
-
 #+begin_src conf :tangle ~/.local/share/applications/nmtui.desktop :mkdirp yes
 [Desktop Entry]
 Name=Network Manager (NMTUI)
@@ -59,7 +57,6 @@ Categories=Settings;Network;
 #+end_src
 
 ***** bluetooth manager                                             :TUI:
-
 #+begin_src conf :tangle ~/.local/share/applications/bluetui.desktop :mkdirp yes
 [Desktop Entry]
 Name=Bluetooth (Blue TUI)
@@ -73,7 +70,6 @@ Categories=Settings;HardwareSettings;
 #+end_src
 
 ***** cmus                                                          :TUI:
-
 *console music player*
 #+begin_src conf :tangle ~/.local/share/applications/cmus.desktop :mkdirp yes
   [Desktop Entry]
@@ -87,8 +83,29 @@ Categories=Settings;HardwareSettings;
   Categories=AudioVideo;Audio;Player;ConsoleOnly;
 #+end_src
 
-***** transmission-cli                                              :TUI:
 
+#+begin_src conf :tangle /home/rdo/.config/cmus/rc :mkdirp yes
+cd ~/Musk/Metal
+
+unbind -f common h
+
+bind -f common i win-up
+bind -f common k win-down
+bind -f common j win-toggle
+bind -f common y win-sel-cur
+bind -f common o seek +5
+bind -f common u seek -5
+bind -f common 0 vol 100%
+bind -f common space player-pause
+
+bind -f browser i win-up
+bind -f browser j browser-up
+bind -f browser l win-activate
+bind -f browser u win-update
+bind -f library l win-next
+#+end_src
+
+***** transmission-cli                                              :TUI:
 *bittorrent CLI minimal*
 #+begin_src conf :tangle ~/.local/share/applications/tremc.desktop :mkdirp yes
 [Desktop Entry]
@@ -139,7 +156,6 @@ Actions=new-window;new-instance;
 #+end_src
 
 ***** syncthing
-
 *initialize the daemon:*
 #+begin_src conf :tangle ~/.local/share/applications/syncthing.desktop :mkdirp yes
   [Desktop Entry]
