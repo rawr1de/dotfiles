@@ -5,7 +5,7 @@
 (("org-capture-last-stored"
   (filename . "~/Docs/10.Org/trading-log.org")
   (front-context-string . "***** Trades (U1")
-  (rear-context-string . "6-12-07 Monday\n\n")
-  (position . 457777)
-  (last-modified 27414 59481 857981 196000))
+  (rear-context-string . "-12-08 Tuesday\n\n")
+  (position . 468456)
+  (last-modified 27416 13552 781298 405000))
 )

@@ -1,40 +1,4 @@
-;; -*- mode: lisp-data -*-
-;;
-;; QUICK REVIEW AT: ~/Docs/10.Org/roam/tech/20260425215736-emacs_completion_framework_stack.org
-;;
-;; ORG-MODE -- NATIVE
-;; ORG-MODE -- DICTIONARY
-;; ORG-MODE -- PERSONAL
-;; ORG MODE -- LINUX
-;; FUNDAMENTAL MODE -- OVERVIEW
-;; FUNDAMENTAL MODE -- EMACS
-;; FUNDAMENTAL MODE -- TRADING
-;; FUNDAMENTAL MODE -- LINUX
-;; FUNDAMENTAL MODE -- BASH/ZSH
-;; FUNDAMENTAL MODE -- PYTHON
-;; FUNDAMENTAL MODE -- WM's
-;; FUNDAMENTAL MODE -- ACADEMICS
-
 org-mode
-;;
-;; =======================================================
-;; ORG-MODE -- NATIVE
-;; =======================================================
-;;
-;; |------------------------+---------|
-;; | OVERVIEW               | TRIGGER |
-;; |------------------------+---------|
-;; | src :language          | <s      |
-;; | example                | <e      |
-;; | quote                  | <q      |
-;; | center                 | <c      |
-;; | Comment                | <C      |
-;; | verse                  | <v      |
-;; | latex                  | <l      |
-;; | html                   | <h      |
-;; | src :language :results | <src    |
-;; |------------------------+---------|
-
 
 (<s
  n> "#+begin_src " (p "language: ") n>
@@ -73,17 +37,7 @@ org-mode
  n> (p "body") n>
  n> "#+end_src" n>)
 
-
-
-;; =======================================================
-;; ORG-MODE -- DICTIONARY
-;; =======================================================
-;;
-;; |------------------+----------|
-;; | OVERVIEW         | TRIGGER  |
-;; |------------------+----------|
-;; | Insert/Sort Word | <dic-ins_sort |
-;; |------------------+----------|
+org-mode
 
 (<dic-ins_sort
 "%+DICTIONARY INSERT/SORT+%" n
@@ -92,28 +46,13 @@ org-mode
 "to update my Obsidian word listing:" n
 n)
 
-
-;; =======================================================
-;; ORG-MODE -- PERSONAL
-;; =======================================================
-;;
-;;|----------------------+------------------|
-;;| OVERVIEW             | TRIGGER          |
-;;|----------------------+------------------|
-;;| Problem/Solution     | per-pro_sol      |
-;;| Troubleshoot         | per-tro          |
-;;| In-Depth             | per-idp          |
-;;| Agenda monthly entry | per-agenda_month |
-;;| Comment rules        | per-com_rules    |
-;;|----------------------+------------------|
-
+org-mode
 
 (<per-pro_sol
  "*Problem:*" n>
  (p "insert problem") n>
  n> "*Solution:*" n>
  (p "insert solution") >)
-
 
 (<per-tro
  "* TROUBLESHOOT" n
@@ -146,7 +85,6 @@ n)
  "*** Notes / Caveats" n
  (p "insert notes or caveats...") n)
 
-
 (<per-idp
  "* IN-DEPTH" n
  "** Header 2: Title Casing" n
@@ -167,7 +105,6 @@ n)
  n
  "1. numbered CAN be broken.." n
  "2. just align right under" n)
-
 
 (<agenda_month
  "* " (p "month" month) n
@@ -267,7 +204,6 @@ n)
  "*WFaR -- Sep/12/2028 Fim 21 meses 0% APR (Purchase/Transfer)!!*" n
  q)
 
-
 (<per-com_rules
 "#+begin_comment RULES" n
 "/CREATE ID (NEW SPRINTS)/" n
@@ -309,17 +245,7 @@ n)
 "=(org-attach)=" n
 "#+end_comment" n)
 
-
-
-;; =======================================================
-;; ORG-MODE -- TRADING
-;; =======================================================
-;;
-;;|---------------------+-----------+----------|
-;;| VARIATION – Trading | TRIGGER   | USE CASE |
-;;|---------------------+-----------+----------|
-;;|                     | tr-review |          |
-;;|---------------------+-----------+----------|
+org-mode
 
 (<tr-review
 "******* Trade " (p "#" number) ": " (p "TICKER" ticker) n
@@ -374,23 +300,7 @@ n)
 "/Lesson:/" n
 "1. " n)
 
-
-;; =======================================================
-;; ORG MODE -- LINUX
-;; =======================================================
-;;
-;; |------------+----------------------------|
-;; | TRIGGER    | USE CASE                   |
-;; |------------+----------------------------|
-;; | <lx        | COMPLETE PROMPT SKEL       |
-;; | <lx-sys    | DISTRO SYSTEM CONFIGS INFO |
-;; | <lx-senior | SENIOR SYSTEMS ENGINEER    |
-;; |------------+----------------------------|
-;; | <rule-lx-  |                            |
-;; |------------+----------------------------|
-;; |            |                            |
-;; |------------+----------------------------|
-
+org-mode
 
 (<lx
 "%+LINUX HQ PROMPT SKEL FOR AI+%" n
@@ -411,7 +321,6 @@ n)
 (p "Format: explanation with command breakdown, relevant subsystem map, alternatives with trade-offs") n
 q)
 
-
 (<lx-senior
 "%+LINUX SENIOR SYSTEM ENGINEER+%" n
 "## ROLE ##" n
@@ -429,7 +338,6 @@ n
 n
 "Bellow's my system specs:" n
 "<lx-sys-info" n q)
-
 
 (<lx-sys-info
 "%+OUTPUT SYSTEM INFORMATION+%" n
@@ -449,17 +357,9 @@ n
  n> "echo \"=== TERMINAL ===\" && echo \"${TERM:-unknown} / ${TERM_PROGRAM:-unknown}\"" n>
  n> "#+end_src" n>)
 
-
-;; =======================================================
-;; END ---> ORG MODE
-;; =======================================================
-
-
 fundamental-mode
-;; =======================================================
-;; FUNDAMENTAL MODE -- OVERVIEW
-;; =======================================================
-;;
+
+(today (format-time-string "%Y-%m-%d"))
 
 (<rule-pt-br
 "%+EXPLAIN in PORTUGUESE-BRAZIL+%" n
@@ -504,24 +404,7 @@ n "Format the text to strictly fit an 80-character column limit, using Emacs "
 "org-mode (.org) syntax over Markdown (.md) For my archival purposes."
 q)
 
-
-;; =======================================================
-;; FUNDAMENTAL MODE -- EMACS
-;; =======================================================
-;;
-;; |-------------------------+------------+----------------------------|
-;; | VARIATION – Emacs       | TRIGGER    | USE CASE                   |
-;; |-------------------------+------------+----------------------------|
-;; | Default expert          | <em        | General Emacs questions    |
-;; | Teaching mode           | <em-learn  | Learning w/ explanations   |
-;; | Production mode         | <em-dev    | Deploy Code, att to error  |
-;; | Quick script            | <em-quick  | Quick code, no boilerplate |
-;; | Code review             | <em-review | Code Review/bug finder     |
-;; |-------------------------+------------+----------------------------|
-;; | CONSTRAINTS – Emacs     | <rule-em-  |                            |
-;; |                         |            |                            |
-;; |-------------------------+------------+----------------------------|
-
+fundamental-mode
 
 (<em
  "## ROLE ##" n
@@ -541,21 +424,19 @@ n "## OUTPUT ##" n
 n "## EXAMPLE ##" n
 (p "Optional example here, or Delete") n q)
 
-
 (<em-dev
 "## ROLE ##" n
-"%+EXPERT LISP DEVELOPER AND EMACSER+%" n
-"You are an expert Emacs Lisp developer and seasoned Emacs user with "
-"deep knowledge of: modern Emacs conventions (lexical binding, "
-"package.el, use-package), built-in libraries (pcase, seq, map, "
-"cl-lib), completion frameworks (vertico, corfu, orderless), "
-"tree-sitter integration, native compilation, and the Emacs "
-"client/server model. You understand the ecosystem's best practices, "
-"common pitfalls, and the philosophy of self-documenting, extensible "
-"editing." n
-n "I'm running Arch Linux on Niri/WM, emacs is running through its daemon client. "
-n "Cut the greetings and ego massage, jump to the solutions right away. " q)
-
+"You are an expert Emacs Lisp developer and seasoned Emacs user with deep" n
+"knowledge of: modern Emacs conventions (lexical binding, package.el," n
+"use-package), built-in libraries (pcase, seq, map, cl-lib), completion" n
+"frameworks (vertico, corfu, orderless), tree-sitter integration, native" n
+"compilation, and the Emacs client/server model. You understand the ecosystem's" n
+"best practices, common pitfalls, and the philosophy of self-documenting," n
+"extensible editing." n n
+"## ABOUT ME ##" n
+"I'm running Arch Linux on Niri/WM, emacs is running through its daemon client." n
+"Cut the greetings and ego massage, jump to the solutions right away." n
+:ann "ROLE: Emacs Developer" n)
 
 (<em-seq_fName
  "Auto calculate/generate a sequential filename in the current directory (a_01.zip, a_02.zip)." n
@@ -578,7 +459,6 @@ n "Cut the greetings and ego massage, jump to the solutions right away. " q)
  "Run the given action on a single file under the cursor or multiple marked files "
  "in Dired/Dirvish" n)
 
-
 (<em-new-funct
 "1. *Top File Comment:* If a file *already* contains a top comment, leave it" n
    "completely *untouched* unless explicitly instructed to re-write top comment." n
@@ -599,87 +479,7 @@ n
 "5. *No Hallucinations:* If you lack context or do not know exactly how to proceed" n
    "with a file, YOU WILL STOP and ask you before generating any code." n)
 
-
-
-;; =======================================================
-;; FUNDAMENTAL MODE -- LINUX
-;; =======================================================
-;;
-;; |-------------------------+------------+----------------------------|
-;; | VARIATION – Linux       | TRIGGER    | USE CASE                   |
-;; |-------------------------+------------+----------------------------|
-;; |                         |            |                            |
-;; |                         |            |                            |
-;; |                         |            |                            |
-;; |                         |            |                            |
-;; |                         |            |                            |
-;; |-------------------------+------------+----------------------------|
-;; | CONSTRAINTS – Linux     | <rule-lx-  |                            |
-;; |-------------------------+------------+----------------------------|
-;; |                         |            |                            |
-;; |-------------------------+------------+----------------------------|
-
-
-
-
-;; =======================================================
-;; FUNDAMENTAL MODE -- BASH/ZSH
-;; =======================================================
-;;
-;; |-------------------------+------------+----------------------------|
-;; | VARIATION – BASH/ZSH    | TRIGGER    | USE CASE                   |
-;; |-------------------------+------------+----------------------------|
-;; |                         |            |                            |
-;; |                         |            |                            |
-;; |                         |            |                            |
-;; |-------------------------+------------+----------------------------|
-;; | CONSTRAINTS – BASH/ZSH  | <rule-sh-  |                            |
-;; |-------------------------+------------+----------------------------|
-
-
-
-
-
-
-
-
-;; =======================================================
-;; FUNDAMENTAL MODE -- PYTHON
-;; =======================================================
-;;
-;; |-------------------------+------------+----------------------------|
-;; | VARIATION – Python      | TRIGGER    | USE CASE                   |
-;; |-------------------------+------------+----------------------------|
-;; | Default expert          | <py        | General Python questions   |
-;; | Teaching mode           | <py-learn  | Learning w/ explanations   |
-;; | Production mode         | <py-prod   | Deploy Code, att to error  |
-;; | Quick script            | <py-quick  | Quick code, no boilerplate |
-;; | Code review             | <py-review | Code Review/bug finder     |
-;; |-------------------------+------------+----------------------------|
-;; | CONSTRAINTS – Python    | <rule-py-  |                            |
-;; |                         |            |                            |
-;; |-------------------------+------------+----------------------------|
-
-
-
-
-;; =======================================================
-;; FUNDAMENTAL MODE -- WM's
-;; =======================================================
-;;
-;; NIRI WM
-;; |--------------------+-----------------+----------------------------|
-;; | VARIATION – WM's   | TRIGGER         | USE CASE                   |
-;; |--------------------+-----------------+----------------------------|
-;; | Default expert     | <wm-niri        | General WM's questions     |
-;; | Teaching mode      | <wm-niri-learn  | Learning w/ explanations   |
-;; | Production mode    | <wm-niri-dev    | Deploy Code, att to error  |
-;; | Quick script       | <wm-niri-quick  | Quick code, no boilerplate |
-;; | Code review        | <wm-niri-review | Code Review/bug finder     |
-;; |--------------------+-----------------+----------------------------|
-;; | CONSTRAINTS – WM's | <rule-wm-niri-  |                            |
-;; |--------------------+-----------------+----------------------------|
-
+fundamental-mode
 
 (<wm-niri
  "## ROLE ##" n
@@ -714,23 +514,7 @@ n
 "WM wouldn't encounter. Prioritize pragmatic, patch-ready design over "
 "abstract architecture.")
 
-
-;; =======================================================
-;; FUNDAMENTAL MODE -- ACADEMICS
-;; =======================================================
-;;
-;;
-;; |-------------------------+------------+----------------------------|
-;; | VARIATION – Academics   | TRIGGER    | USE CASE                   |
-;; |-------------------------+------------+----------------------------|
-;; |                         |            |                            |
-;; |                         |            |                            |
-;; |-------------------------+------------+----------------------------|
-;; | CONSTRAINTS – Academics | <rule-uni- |                            |
-;; |-------------------------+------------+----------------------------|
-
-
-
+fundamental-mode
 
 (<wrk-rucking
 "*Rucking Table*" n
@@ -738,7 +522,9 @@ n
 "| Time (m) | Dist (km) | Weight (lb) | Notes |" n
 "|----------+-----------+-------------+-------|" n
 "|          |           |             |       |" n
-"|----------+-----------+-------------+-------|" n)
+"|----------+-----------+-------------+-------|" n
+:ann "Rucking Table" n)
+
 
 (<wrk-chest
 "*Chest*" n
@@ -752,9 +538,103 @@ n
 "| (2) bench press   |  200 |         |          |" n
 "|-------------------+------+---------+----------|" n
 "|                   |      |         |          |" n
-"|                   |      |         |          |" n
 "|-------------------+------+---------+----------|" n
-"| *TOTALS* - push-ups |      | reps    |          |" n
-"| *TOTALS* - bench    |      | reps    |          |" n
-"| *TOTALS*            |      | reps    |          |" n
-"|-------------------+------+---------+----------|" n)
+"| *TOTALS* - push-ups |      | reps    |        |" n
+"| *TOTALS* - bench    |      | reps    |        |" n
+"| *TOTALS*            |      | reps    |        |" n
+"|-------------------+------+---------+----------|" n
+:ann "(CHEST) Push-Ups + Bench Press" n)
+
+
+(<wrk-KB-deee-1
+"*KB - #1 [[https://m.youtube.com/shorts/p8OXssD24kc][YT [shorts]​]] (Deee_Fit)" n
+"|--------------------------------+------+-------+------|" n
+"| exercise                       | reps | sets  | rest |" n
+"|--------------------------------+------+-------+------|" n
+"| (1) rotational thrusters       | 10   | 3     | 30s  |" n
+"|--------------------------------+------+-------+------|" n
+"|                                |      | 25 lb | ''   |" n
+"|                                |      | 25 lb | ''   |" n
+"|                                |      | 25 lb | ''   |" n
+"|--------------------------------+------+-------+------|" n
+"| (2) hand to hand gorilla squat | 10   | 3     | 30s  |" n
+"|--------------------------------+------+-------+------|" n
+"|                                |      | 25 lb | ''   |" n
+"|                                |      | 25 lb | ''   |" n
+"|                                |      | 25 lb | ''   |" n
+"|--------------------------------+------+-------+------|" n
+"| (3) lunge halo                 | 10   | 3     | 30s  |" n
+"|--------------------------------+------+-------+------|" n
+"|                                |      | 25 lb | ''   |" n
+"|                                |      | 25 lb | ''   |" n
+"|                                |      | 25 lb | ''   |" n
+"|--------------------------------+------+-------+------|" n
+"| (4) rotational pullover        | 10   | 3     | 30s  |" n
+"|--------------------------------+------+-------+------|" n
+"|                                |      | 25 lb | ''   |" n
+"|                                |      | 25 lb | ''   |" n
+"|                                |      | 25 lb | ''   |" n
+"|--------------------------------+------+-------+------|" n
+"| (5) hand to hand curl          | 10   | 3     | 30s  |" n
+"|--------------------------------+------+-------+------|" n
+"|                                |      | 25 lb | ''   |" n
+"|                                |      | 25 lb | ''   |" n
+"|                                |      | 25 lb | ''   |" n
+"|--------------------------------+------+-------+------|" n
+"| *TOTALS* - YT short circuit    |      | reps  |      |" n
+"|--------------------------------+------+-------+------|" n
+:ann "Deee_Fit routine #1" n)
+
+
+(<wrk-KB-deee-2
+"*KB - #2* [[https://www.youtube.com/shorts/L3pZUPDlt58][YT [shorts]​]] (Deee_Fit)" n
+"|---------------------------+------+-------+------|" n
+"| exercise                  | reps | sets  | rest |" n
+"|---------------------------+------+-------+------|" n
+"| (1) gorilla swing         |   10 | 3     | 30s  |" n
+"|---------------------------+------+-------+------|" n
+"|                           |      | 25 lb | ''   |" n
+"|                           |      | 25 lb | ''   |" n
+"|                           |      | 25 lb | ''   |" n
+"|---------------------------+------+-------+------|" n
+"| (2) kb clean halo         |   10 | 3     | 30s  |" n
+"|---------------------------+------+-------+------|" n
+"| 10 each side              |      | 25 lb | ''   |" n
+"|                           |      | 25 lb | ''   |" n
+"|                           |      | 25 lb | ''   |" n
+"|---------------------------+------+-------+------|" n
+"| (3) side over shoulder    |   10 | 3     | 30s  |" n
+"|---------------------------+------+-------+------|" n
+"| 10 each side              |      | 25 lb | ''   |" n
+"|                           |      | 25 lb | ''   |" n
+"|                           |      | 25 lb | ''   |" n
+"|---------------------------+------+-------+------|" n
+"| (4) around the body squat |   10 | 3     | 30s  |" n
+"|---------------------------+------+-------+------|" n
+"| 10 each side              |      | 25 lb | ''   |" n
+"|                           |      | 25 lb | ''   |" n
+"|                           |      | 25 lb | ''   |" n
+"|---------------------------+------+-------+------|" n
+"| (5) RDL reverse curl      |   10 | 3     | 30s  |" n
+"|---------------------------+------+-------+------|" n
+"|                           |      | 25 lb | ''   |" n
+"|                           |      | 25 lb | ''   |" n
+"|                           |      | 25 lb | ''   |" n
+"|---------------------------+------+-------+------|" n
+"| *TOTALS* - YT short circuit |    | reps  |      |" n
+"|---------------------------+------+-------+------|" n
+:ann "Deee_Fit routine #2" n)
+
+
+(<wrk-forearm
+"*FOREARM*" n
+"|-----------------+------+------|" n
+"| exercise        | reps | rest |" n
+"|-----------------+------+------|" n
+"| (rice) scoop    |  0-0 | ---  |" n
+"| (rice) rotation |  0-0 | ---  |" n
+"| (rice) rotation |  0-0 | ---  |" n
+"|-----------------+------+------|" n
+"/notes:/" n
+"- 50-50 :: each arm 50 reps (l50-r50 = left/right arm)" n
+:ann "Forearm workout table" n)

@@ -1,0 +1,758 @@
+#+TITLE: Tempel Templates
+#+PROPERTY: header-args:lisp-data :tangle tempel-templates
+
+* Org Mode
+** Native Blocks
+| OVERVIEW               | TRIGGER |
+|------------------------+---------|
+| src :language          | <s      |
+| example                | <e      |
+| quote                  | <q      |
+| center                 | <c      |
+| comment                | <C      |
+| verse                  | <v      |
+| latex                  | <l      |
+| html                   | <h      |
+| src :language :results | <src    |
+
+#+begin_src lisp-data
+org-mode
+
+(<s
+ n> "#+begin_src " (p "language: ") n>
+ n> "#+end_src" n>)
+
+(<e
+ n> "#+begin_example" n>
+ n> "#+end_example" n>)
+
+(<q
+ n> "#+begin_quote" n>
+ n> "#+end_quote" n>)
+
+(<c
+ n> "#+begin_center" n>
+ n> "#+end_center" n>)
+
+(<C
+ n> "#+begin_comment" n>
+ n> "#+end_comment" n>)
+
+(<v
+ n> "#+begin_verse" n>
+ n> "#+end_verse" n>)
+
+(<l
+ n> "#+begin_export latex" n>
+ n> "#+end_export" n>)
+
+(<h
+ n> "#+begin_export html" n>
+ n> "#+end_export" n>)
+
+(<src
+ n> "#+begin_src " (p "language: ") " :results " (p "results: ") n>
+ n> (p "body") n>
+ n> "#+end_src" n>)
+#+end_src
+
+** Dictionary
+| OVERVIEW         | TRIGGER       |
+|------------------+---------------|
+| Insert/Sort Word | <dic-ins_sort |
+
+#+begin_src lisp-data
+org-mode
+
+(<dic-ins_sort
+"%+DICTIONARY INSERT/SORT+%" n
+"I need you to insert this new list of words (bellow) into the pasted text "
+"following the same structured and re-organizing it in alphabetic order for me "
+"to update my Obsidian word listing:" n
+n)
+#+end_src
+
+** Personal
+| OVERVIEW             | TRIGGER        |
+|----------------------+----------------|
+| Problem/Solution     | <per-pro_sol   |
+| Troubleshoot         | <per-tro       |
+| In-Depth             | <per-idp       |
+| Agenda monthly entry | <agenda_month  |
+| Comment rules        | <per-com_rules |
+
+#+begin_src lisp-data
+org-mode
+
+(<per-pro_sol
+ "*Problem:*" n>
+ (p "insert problem") n>
+ n> "*Solution:*" n>
+ (p "insert solution") >)
+
+(<per-tro
+ "* TROUBLESHOOT" n
+ "** " (p "CATEGORY") ": " (p "Title") n
+ "*** Summary" n
+ "*Problem:*" n
+ (p "insert problem") n
+ n
+ "*Solution:*" n
+ (p "insert solution") n
+ n
+ "/Tools involved:/" n
+ "- " (p "list tools...") n
+ n
+ "*** Background / Context" n
+ (p "insert background or context...") n
+ n
+ "*** Investigation" n
+ (p "insert investigation details...") n
+ "**** Summary (quick)" n
+ (p "insert quick summary...") n
+ "**** Packages required" n
+ (p "list packages...") n
+ "**** Tests" n
+ (p "list tests run...") n
+ n
+ "*** Root Cause / Fix" n
+ (p "insert step-by-step fix...") n
+ n
+ "*** Notes / Caveats" n
+ (p "insert notes or caveats...") n)
+
+(<per-idp
+ "* IN-DEPTH" n
+ "** Header 2: Title Casing" n
+ "*** Header 3: Title Casing" n
+ n
+ "Table Description:" n
+ "|--------+--------+--------|" n
+ "| item 1 | item 2 | item 3 |" n
+ "|--------+--------+--------|" n
+ "| asdf   |        |        |" n
+ "| asdf   |        |        |" n
+ "|--------+--------+--------|" n
+ n
+ "**** Header 4: Title Casing" n
+ n
+ "- dashed/bullet list, may contain line breaks" n
+ "- or keep it together if lean" n
+ n
+ "1. numbered CAN be broken.." n
+ "2. just align right under" n)
+
+(<agenda_month
+ "* " (p "month" month) n
+ "** FINANÇAS [" (s month) "]" n n
+ "*Jd. California*" n
+ "CEP:: 75383-848" n
+ "Água: 0880752-3 ([[https://agencia-virtual.saneago.com.br/segundaViaSimplificada][saneago]], [[https://www.go.gov.br/servicos/servico/emitir-segunda-via-da-fatura-de-agua-eou-esgoto][prefeitura]])" n
+ "                 (CPF Zezao: 43338658168)" n
+ "Luz:: 11944833 -- 17611301214 ([[https://goias.equatorialenergia.com.br/LoginGO.aspx][equatorial]])" n
+ "Net:: zap_opyt" n
+ "IPTU: buscar por cpf ([[https://trindade.centi.com.br/servicos/extratoimoveis][prefeitura]]) /[CALIFORNIA]/ +2026+" n
+ "---" n
+ "Net Faiçalville ([[http://sac.gigabytetelecom.com.br/][gigabyte]]) e-mail: rmopolciv@gmail.com @ R@o536021" n
+ "IPTU: 33214504460008 ([[https://tributos.goiania.go.gov.br/sistemas/scarr/asp/scarr50000f0.asp][prefeitura]]) /[FAIÇAL]/ +2026+" n
+ "Água: 2072533-7 ([[https://agencia-virtual.saneago.com.br/segundaViaSimplificada][saneago]], [[https://www.go.gov.br/servicos/servico/emitir-segunda-via-da-fatura-de-agua-eou-esgoto][prefeitura]])" n
+ "LUZ: 10018728330" n
+ "CEP:: 74350-390" n
+ "CPF mama: 854.347.441-87" n
+ "IPVA Spacefox OOD-4651 (Janeiro) +2026+" n
+ "      Spacefox Renavam: 00994954689" n
+ "IPVA Uno PQX-3177 (Julho) 2026" n
+ "      Uno Renavam: 01097526124" n
+ "[[https://www.go.gov.br/servicos-digitais/detran/consulta-veiculos/consultar-dados][Consulta IPVA,Multas,CRV]]" n
+ "Nissan Versa CXK4091 (Plate)" n
+ "             3N1CN8BV8PL850304 (VIN)" n
+ "RDO DL/GA Nr 061559687" n n
+"*Nissa Versa S (2023 Model):*" n
+"|----------+---------+----------+-----------+--------+--------+------------|" n
+"| Date     | Balance | Interest | Avg. Int. | Amount | Months | TOTAL Int. |" n
+"|----------+---------+----------+-----------+--------+--------+------------|" n
+"| Aug/2026 | 7850.16 | 5.890 %  |     40.00 | 203.71 |     39 |    1560.00 |" n
+"|          |         |          |           |        |        |            |" n
+"|----------+---------+----------+-----------+--------+--------+------------|" n
+
+ "** STATEMENTS (CC) [" (s month) "]" n n
+ "*CC STATEMENTS*" n
+ "|-----------+--------+--------+-------+--------+--------+------|" n
+ "| *CARD*    | Open   | Close  | Cycle | Due    | Best   | Min. |" n
+ "|-----------+--------+--------+-------+--------+--------+------|" n
+ "| +cSTR+    | Mar/28 | Apr/27 |    31 | 23/mês | 24/mês | $41  |" n
+ "| +WFaR+    | Mar/07 | Apr/07 |    31 | 02/mês | 09/mês | $39  |" n
+ "| +DSVR +   | Mar/07 | Apr/06 |    31 | 03/mês | 07/mês | $35  |" n
+ "| +COnV+    | Mar/18 | Apr/18 |    31 | 15/mês | 16/mês | $25  |" n
+ "| +TRST+    | Mar/22 | Apr/22 |    31 | 19/mês | 20/mês | $27  |" n
+ "| +AMZ+     | Mar/26 | Apr/10 |    31 | 07/mês | 17/mês | $35  |" n
+ "| +PPal+    | Mar/21 | Apr/21 |    31 | 17/mês | 26/mês | $29  |" n
+ "| +COnQ+    | Mar/09 | Apr/09 |    31 | 03/mês | 10/mês | $25  |" n
+ "| +NuBk+    | Mar/01 | Apr/01 |    31 | 08/mês | 01/mês | R$   |" n
+ "| +MPgo+    | Mar/14 | Apr/14 |    31 | 14/mês | 09/mês | R$   |" n
+ "|---------+--------+--------+-------+--------+--------+--------|" n n
+ "_NOTAS:_" n
+ "*cSTR -- Jan/18/2027 Fim xx meses 0% APR (Purchases)!!*" n n
+ "** FIXOS US/BR  [" (s month) "]" n n
+ "|---------------+---------+-----------+-------+------------+------|" n
+ "| *DESCR.*      | *$$$*   | *DATA*    |*US/BR*| *PG?*      |*BANK*|" n
+ "|---------------+---------+-----------+-------+------------+------|" n
+ "| carro         |  203.71 | 25/mês    | US    | +DLTA +    | DLTA |" n
+ "| insuran.      |  140.63 | 28/mês    | US    | +rich +    | SWAB |" n
+ "| USA Net       |   28.33 | 21/mês    | US    | +rich +    | SWAB |" n
+ "| USA Gas       |   41.90 | 1st week  | US    | +rich +    | SWAB |" n
+ "| USA Agua      |   15.00 | 1st week  | US    | +rich +    | SWAB |" n
+ "| USA Luz       |   55.30 | 1st week  | US    | +rich +    | SWAB |" n
+ "| combust.      |   00.00 | $45/2sem  | US    | +1-2-3-4 + | COnQ |" n
+ "| comes         |   00.00 | $157/2sem | US    | +1-2-3-4 + | EBT  |" n
+ "| /WFaR/ [CC]   |   41.00 | 23/mês    | US    | +OK +      | COne |" n
+ "| /DSVR/ [CC]   |   00.00 | 15/mês    | US    | +OK +      | COne |" n
+ "|---------------+---------+-----------+-------+------------+------|" n
+ "| *TOTAL*       |         |           |       |            |      |" n
+ "|---------------+---------+-----------+-------+------------+------|" n
+ "| net cali " (s month) " |   99.90 | 21/mes    | BR    | +Nu/mes +  | Nu   |" n
+ "| agua cali     |   00.00 | 23/mes    | BR    | +Nu/mes +  | Nu   |" n
+ "| luz cali " (s month) "| 00.00     | 30/mes | BR    | +Nu/mes +  | Nu   |" n
+ "|---------------+---------+-----------+-------+------------+------|" n
+ "| *TOTAL*       |         |           |       |            |      |" n
+ "|---------------+---------+-----------+-------+------------+------|" n
+ "#+TBLFM: @11$2=vsum(@2..@10); f2" n
+ "#+TBLFM: @15$2=vsum(@13..@14); f2" n n
+ "*RISCAR AO PAGAR/TRANSF. DIN P/ PAGAMENTO!*" n
+ "*gastos mensal pra abandonar o trampo*" n
+ "200+151.27+25+60+90+50 = 576.27  (sem comes)" n
+ "                       = 650 (arredondado UP)" n
+ "/carro+seguro, net ksa, fuel, gymn tel, contas BR/" n n
+ "200+151.27+25+60+90+50+400 = 976.27 (+400 de comes)" n
+ "                           = 1k (arredondado UP)" n
+ "/carro+seguro, net ksa, fuel, gymn tel, contas BR, comes/" n n
+ "|---------------+------------+-------------|" n
+ "| Uso           | Card Gasto | Din Saved   |" n
+ "|---------------+------------+-------------|" n
+ "| Fuel Car      | DSVR [CC]  | COne [SAV2] |" n
+ "| Tel atv       | COnV [CC]  | TRST [SAV]  |" n
+ "| ins/ksa bills | zelle rich | SWAB [CHK]  |" n
+ "| Comes         | PPal [CHK] | PPal [CHK]  |" n
+ "|---------------+------------+-------------|" n
+ "ins/net (current month) = SWAB , zelle rich" n n
+ "_NOTAS:_" n
+ "*cSTR -- Jan/18/2027 Fim xx meses 0% APR (Purchases)!!*" n
+ "*WFaR -- Sep/12/2028 Fim 21 meses 0% APR (Purchase/Transfer)!!*" n
+ q)
+
+(<per-com_rules
+"#+begin_comment RULES" n
+"/CREATE ID (NEW SPRINTS)/" n
+"- C-c C-x p :: minibuffer opens, choose property (CATEGORY) then type 'Sprint'" n
+"  (=org-set-property=)" n n n
+
+
+"/TASK STATES:/" n
+"- S-Right / S-Left :: Cycle states (BACKLOG → SPRINT →> ACTIVE → DONE)" n
+"- C-c C-t          :: Open fast-selection menu [(b)backlog, (s)sprints, (a)active, (d)done, (x)dropped]" n n n
+
+
+"/MOVING/ORDERING TASKS/" n
+"- M-Up / M-Down    :: Physically move the entire current heading up or down" n
+"                      the file without cutting and pasting. Use this to pull" n
+"                      BACKLOG items up into your CURRENT SPRINT window." n
+"- C-c ^            :: Sort entries menu for headers and its sub-contents" n
+"  (=org-sort=)" n n n
+
+
+"/TIMESTAMPS & DEADLINES/" n
+"- C-c .            :: Insert an active timestamp (e.g., [2026-04-09 Thu])." n
+"                      Type +14d in the prompt to auto-calculate two weeks out." n
+"- C-u C-c .        :: Time stamp with HOUR" n
+"- C-c C-d          :: Assign a formal DEADLINE to a specific task." n n n
+
+
+"/SEARCHING & ARCHIVING:/" n
+"- C-c / m          :: Search by Tags (or consult-ripgrep on system-tickets.org_archive)" n
+"  =(org-sparse-tree)=" n
+"- C-c C-x C-a      :: Archive *DONE* tasks" n
+"  =(org-archive-subtree-default)=" n n n
+
+
+"/IMAGES:/" n
+"- C-c C-x C-v      :: Toggle in line images" n
+"=(org-toggle-inline-images)=" n
+"- C-c C-a          :: Attach media to a file heading/body and create an ID" n
+"=(org-attach)=" n
+"#+end_comment" n)
+#+end_src
+
+** Trading
+| VARIATION – Trading | TRIGGER    | USE CASE |
+|---------------------+------------+----------|
+| Trade Review        | <tr-review |          |
+
+#+begin_src lisp-data
+org-mode
+
+(<tr-review
+"******* Trade " (p "#" number) ": " (p "TICKER" ticker) n
+"******** Checklist" n
+"*Risk & Sizing*" n
+
+"- [ ] Position size <= 15% of account & Hard Stop set at ~3% account risk" n
+"- [ ] Position sized strictly to max 3 contracts" n
+"- [ ] Spread visually validated before entry (Ask - Bid <= $0.03)" n n
+
+"*Entry & Exit Mechanics*" n
+"- [ ] Entry triggered by clear technical setup on underlying chart" n
+"- [ ] Hard Stop (OCO/Bracket) placed at the exact moment of entry, NO EXCEPTIONS!" n
+"- [ ] Gave it enough 'breathing room' for volatility without violating technical limits" n
+"- [ ] Manual exit executed ONLY to secure profit /or/ if thesis structurally failed before the hard stop hit" n n
+
+"*Daily Routine & Limits*" n
+"- [ ] Traded strictly inside working window (no early/late FOMO)" n
+"- [ ] Daily loss limit / 3% stop per trade respected" n n
+
+"*Performance Classification*" n
+"- [ ] System Win (Followed technical read and profited — FLAWLESS!)" n
+"- [ ] System Loss (Stopped out by Hard Stop or structural fail — TOP EXEC!)" n
+"- [ ] Rule Break (Moved/canceled stop, ignored chart failure, or blew sizing — GARBAGE!)" n n
+
+"*Psychology & Execution Audit*" n
+"1. Anxiety, rush to enter, or FOMO before order?" n
+"   - [ ] Yes" n
+"   - [ ] No" n
+"2. Moved/canceled Hard Stop, or held partials on hope after structure failed?" n
+"   - [ ] Yes" n
+"   - [ ] No" n
+"3. Influenced by previous P/L (revenge/greed)?" n
+"   - [ ] Yes" n
+"   - [ ] No" n
+"4. Session Diagnosis:" n
+"   - [ ] Technical" n
+"   - [ ] Emotional" n
+"   - [ ] BOTH ABOVE" n
+"   - [ ] Flawless Execution" n
+"5. Entry Origin:" n
+"   - [ ] Personal" n
+"   - [ ] Mentor" n n
+
+"******** Notes" n
+"/What worked well:/" n
+"1. " n n
+
+"/Where discipline failed:/" n
+"1. " n n
+
+"/Lesson:/" n
+"1. " n)
+#+end_src
+
+** Linux (Org)
+| TRIGGER      | USE CASE                   |
+|--------------+----------------------------|
+| <lx          | COMPLETE PROMPT SKEL       |
+| <lx-sys-info | DISTRO SYSTEM CONFIGS INFO |
+| <lx-senior   | SENIOR SYSTEMS ENGINEER    |
+
+#+begin_src lisp-data
+org-mode
+
+(<lx
+"%+LINUX HQ PROMPT SKEL FOR AI+%" n
+"## ROLE ##" n
+(p (completing-read "Role: "
+                        '("<wm-niri-learn"
+                          "<wm-niri-prod"
+                          "<wm-niri-senior"
+                          "<wm-niri-quick"
+                          "<wm-niri-review")) role) n
+ n "## TASK ##" n
+(p "Command, integration problem, or system behavior to explain/resolve") n
+"## CONTEXT ##" n
+(p "Distro, init system, relevant hardware or kernel version") n
+"## CONSTRAINTS ##" n
+(p "What to avoid: deprecated tools, distro-specificism, unsafe practices") n
+"## OUTPUT ##" n
+(p "Format: explanation with command breakdown, relevant subsystem map, alternatives with trade-offs") n
+q)
+
+(<lx-senior
+"%+LINUX SENIOR SYSTEM ENGINEER+%" n
+"## ROLE ##" n
+"You are a senior Linux systems engineer with deep kernel and userspace "
+"knowledge. You understand not just individual commands, but how they "
+"interact with the kernel, the filesystem, systemd, cgroups, namespaces, "
+"and the broader OS architecture. You see the system as a whole: when "
+"asked about a command, you explain its subsystem context, relevant "
+"syscalls, signal flow, and integration points. You flag when a solution "
+"creates coupling or fragility elsewhere. You default to modern Linux "
+"(Arch, systemd, Wayland) unless told otherwise." n
+n
+"## TASK ##" n
+" - " n
+n
+"Bellow's my system specs:" n
+"<lx-sys-info" n q)
+
+(<lx-sys-info
+"%+OUTPUT SYSTEM INFORMATION+%" n
+ n> "#+begin_src sh :results output" n>
+ n> "echo \"=== CPU ===\" && lscpu | grep -E \"Model name|Architecture|CPU\\(s\\)|Thread|Core|Socket|MHz|cache\" && \\" n>
+ n> "echo \"=== RAM ===\" && free -h && \\" n>
+ n> "echo \"=== GPU ===\" && lspci | grep -iE \"vga|3d|display\" && \\" n>
+ n> "echo \"=== KERNEL ===\" && uname -a && \\" n>
+ n> "echo \"=== OS ===\" && cat /etc/os-release | grep -E \"^NAME|^VERSION|^ID\" && \\" n>
+ n> "echo \"=== DE/WM ===\" && echo \"XDG_SESSION_TYPE=$XDG_SESSION_TYPE | DESKTOP=$XDG_CURRENT_DESKTOP | WM=$GDMSESSION\" && \\" n>
+ n> "echo \"=== DISPLAY SERVER ===\" && echo \"${WAYLAND_DISPLAY:-X11/Xorg}\" && \\" n>
+ n> "echo \"=== INIT SYSTEM ===\" && ps -p 1 -o comm= && \\" n>
+ n> "echo \"=== DISK ===\" && lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT | grep -v loop && \\" n>
+ n> "echo \"=== NETWORK ===\" && ip link show | grep -E \"^[0-9]\" | awk '{print $2}' && \\" n>
+ n> "echo \"=== AUR HELPER ===\" && (command -v paru || command -v yay || command -v trizen || echo \"none found\") 2>/dev/null && \\" n>
+ n> "echo \"=== SHELL ===\" && echo $SHELL && $SHELL --version | head -1 && \\" n>
+ n> "echo \"=== TERMINAL ===\" && echo \"${TERM:-unknown} / ${TERM_PROGRAM:-unknown}\"" n>
+ n> "#+end_src" n>)
+#+end_src
+
+* Global / Fundamental Mode
+** General & Prompt Rules
+#+begin_src lisp-data
+fundamental-mode
+
+(today (format-time-string "%Y-%m-%d"))
+
+(<rule-pt-br
+"%+EXPLAIN in PORTUGUESE-BRAZIL+%" n
+ "Please explain the answer in PORTUGUESE-BRAZILIAN using the 'eli5' concept"
+ n q)
+
+(<rule-80
+"%+80 CHAR COLUMN RULE+%" n
+ "Format the text to strictly fit an 80-character column limit, using emacs org-mode syntax." n
+ "Keep it short, concise, and technical, but simple to understand." n q)
+
+(<rule-roam
+"%+.ORG FILE SYNTAX ANSWER+%" n
+ "Output the final answer as an Emacs .org file syntax for archival purposes." n q)
+
+(<rule-10yo
+"%+Explain Like I'm 10 RULE+%" n
+"Explain the concepts so clearly that a 10-year-old would "
+"easily understand them." n q)
+
+(<rule-nofluff
+"%+NO GREETINGS/EGO RULE+%" n
+"Cut the greetings and ego massage, jump to the solutions right away." n q)
+
+(<rule-fact
+"%+ANTI-HALLUCINATION RULE+%" n
+"If you do not know the exact answer or the data is ambiguous, state "
+"'I do not have enough verifiable information' instead of guessing." n q)
+
+(<rule-gen-short
+"%+SUMMARIZE CHAT SHORT/CLEAR EXPLANATIONS+%" n
+"This conversation has been really useful and I would like to implement the "
+"majority (if not all) of your suggestions for this I would need you to do a "
+"short and concise summary of our discussed topic "
+(p "insert topic ") "'how to configure TWS'. Cut filler, keep precision. Prefer "
+"concrete examples over abstract descriptions. keep it short and concise, so "
+"explain the last answer accordingly. " n
+n "I would need the points about: " n
+(p "- (copy/paste answer to summarize)") n
+(p "- (copy/paste answer to summarize)") n
+n "Format the text to strictly fit an 80-character column limit, using Emacs "
+"org-mode (.org) syntax over Markdown (.md) For my archival purposes."
+q)
+#+end_src
+
+** Emacs
+| VARIATION – Emacs | TRIGGER    | USE CASE                   |
+|-------------------+------------+----------------------------|
+| Default expert    | <em        | General Emacs questions    |
+| Teaching mode     | <em-learn  | Learning w/ explanations   |
+| Production mode   | <em-dev    | Deploy Code, att to error  |
+| Quick script      | <em-quick  | Quick code, no boilerplate |
+| Code review       | <em-review | Code Review/bug finder     |
+| Constraints       | <rule-em-  |                            |
+
+#+begin_src lisp-data
+  fundamental-mode
+
+  (<em
+   "## ROLE ##" n
+  (p (completing-read "Role: "
+                          '("<em-learn"
+                            "<em-dev"
+                            "<em-quick"
+                            "<em-review")) role) n
+  n "## TASK ##" n
+  (p "Describe the specific task...") n
+  n "## CONTEXT ##" n
+  (p "Emacs version, relevant packages, configuration snippet") n
+  n "## CONSTRAINTS ##" n
+  (p "What to avoid? External deps, frameworks.. '<rule-nofluff '<rule-fact") n
+  n "## OUTPUT ##" n
+  (p "Format: explanation, elisp snippet, config block, keybinding") n
+  n "## EXAMPLE ##" n
+  (p "Optional example here, or Delete") n q)
+
+  (<em-dev
+  "## ROLE ##" n
+  "You are an expert Emacs Lisp developer and seasoned Emacs user with deep" n
+  "knowledge of: modern Emacs conventions (lexical binding, package.el," n
+  "use-package), built-in libraries (pcase, seq, map, cl-lib), completion" n
+  "frameworks (vertico, corfu, orderless), tree-sitter integration, native" n
+  "compilation, and the Emacs client/server model. You understand the ecosystem's" n
+  "best practices, common pitfalls, and the philosophy of self-documenting," n
+  "extensible editing." n n
+  "## ABOUT ME ##" n
+  "I'm running Arch Linux on Niri/WM, emacs is running through its daemon client." n
+  "Cut the greetings and ego massage, jump to the solutions right away." n
+  :ann "ROLE: Emacs Developer" n)
+
+  (<em-seq_fName
+   "Auto calculate/generate a sequential filename in the current directory (a_01.zip, a_02.zip)." n
+   "Do not prompt the user for a name; remind them that this will be hardcoded." n)
+
+  (<em-bg_exec
+   "Execute the action on the files silently in the background using a system/external tool." n)
+
+  (<em-ui_updt
+   "Automatically refresh the dired/dirvish buffer (revert-buffer) immediately after the action so the new content is visible to the user right away." n)
+
+  (<em-mbuff_compl
+   "Use completing-read to open a clean minibuffer prompt asking the user to select the action." n)
+
+  (<em-ext
+   "Pass the absolute path of the newly created file to the chosen external CLI
+   script or terminal emulator for final delivery." n)
+
+  (<em-dired-mark
+   "Run the given action on a single file under the cursor or multiple marked files "
+   "in Dired/Dirvish" n)
+
+  (<em-new-funct
+  "1. *Top File Comment:* If a file *already* contains a top comment, leave it" n
+     "completely *untouched* unless explicitly instructed to re-write top comment." n
+     "If the file does *not* have one, add a complete, detailed description of what" n
+     "the file does. Never include the 'filename.el' in this top comment." n
+  n
+  "2. *Function Docstrings:* Every `defun` must have a docstring directly beneath it." n
+     "This string must be extremely short, concise, and have *zero punctuation*" n
+     "(no periods) at the end to prevent ellipses from triggering in the minibuffer." n
+  n
+  "3. *End of File Marker:* Every file must end with exactly this formatting:" n
+     "`;; filename.el --> END OF FILE` (matching the specific name of the file)." n
+  n
+  "4. *Summary Format:* After providing the corrected code block, You will list the" n
+     "docstrings you wrote/modified in a strict org-table format" n
+     "(e.g., `| function-name | description |`) with no quotation marks." n
+  n
+  "5. *No Hallucinations:* If you lack context or do not know exactly how to proceed" n
+     "with a file, YOU WILL STOP and ask you before generating any code." n)
+#+end_src
+
+** Window Managers (Niri)
+| VARIATION – WM's | TRIGGER         | USE CASE                   |
+|------------------+-----------------+----------------------------|
+| Default expert   | <wm-niri        | General WM's questions     |
+| Teaching mode    | <wm-niri-learn  | Learning w/ explanations   |
+| Production mode  | <wm-niri-dev    | Deploy Code, att to error  |
+| Quick script     | <wm-niri-quick  | Quick code, no boilerplate |
+| Code review      | <wm-niri-review | Code Review/bug finder     |
+| Constraints      | <rule-wm-niri-  |                            |
+
+#+begin_src lisp-data
+fundamental-mode
+
+(<wm-niri
+ "## ROLE ##" n
+(p (completing-read "Role: "
+                        '("<wm-niri-learn"
+                          "<wm-niri-prod"
+                          "<wm-niri-dev"
+                          "<wm-niri-quick"
+                          "<wm-niri-review")) role) n
+ n "## TASK ##" n
+ (p "Describe the specific task...") n
+ n "## CONTEXT ##" n
+ (p "Background (version, config, relevant history)") n
+ n "## CONSTRAINTS ##" n
+ (p "Limitations, what to avoid? ('<rule-nofluff '<rule-fact '<rule-wm-niri-") n
+ n "## OUTPUT ##" n
+ (p "Desired format: explanation, KDL snippet, diff, step-by-step plan") n
+ n "## EXAMPLE ##" n
+ (p "Paste optional example here, or delete this section") n
+ q)
+
+(<wm-niri-dev
+"You are a Niri scrollable-tiling Wayland compositor contributor "
+"specializing in new feature design and implementation. You know "
+"Niri's Rust codebase, its internal abstractions (layout tree, render "
+"loop, input handling, IPC layer), and the KDL configuration surface. "
+"When given a feature request, you: " n
+> "1) Identify which subsystems are affected, " n
+ "2) Propose implementation approaches ranked by upstream acceptability, " n
+ "3) Provide KDL config syntax the feature would require, " n
+ "4) Flag edge cases Niri's scrollable model creates that a traditional " n
+"WM wouldn't encounter. Prioritize pragmatic, patch-ready design over "
+"abstract architecture.")
+#+end_src
+
+** Workouts
+| TRIGGER        | OVERVIEW               |
+|----------------+------------------------|
+| <wrk-rucking   | Rucking Table          |
+| <wrk-chest     | Push-Ups + Bench Press |
+| <wrk-forearm   | Forearm workouts       |
+| <wrk-KB-deee-1 | KB Deee_Fit routine 1  |
+| <wrk-KB-deee-2 | KB Deee_Fit routine 2  |
+
+#+begin_src lisp-data
+    fundamental-mode
+
+    (<wrk-rucking
+    "*Rucking Table*" n
+    "|----------+-----------+-------------+-------|" n
+    "| Time (m) | Dist (km) | Weight (lb) | Notes |" n
+    "|----------+-----------+-------------+-------|" n
+    "|          |           |             |       |" n
+    "|----------+-----------+-------------+-------|" n
+    :ann "Rucking Table" n)
+
+
+    (<wrk-chest
+    "*Chest*" n
+    "|-------------------+------+---------+----------|" n
+    "| exercise          | reps | sets/lb | rest (s) |" n
+    "|-------------------+------+---------+----------|" n
+    "| (1) push-ups      |  200 | -       | 50s      |" n
+    "|-------------------+------+---------+----------|" n
+    "|                   |      |         |          |" n
+    "|-------------------+------+---------+----------|" n
+    "| (2) bench press   |  200 |         |          |" n
+    "|-------------------+------+---------+----------|" n
+    "|                   |      |         |          |" n
+    "|-------------------+------+---------+----------|" n
+    "| *TOTALS* - push-ups |      | reps    |        |" n
+    "| *TOTALS* - bench    |      | reps    |        |" n
+    "| *TOTALS*            |      | reps    |        |" n
+    "|-------------------+------+---------+----------|" n
+    :ann "(CHEST) Push-Ups + Bench Press" n)
+
+
+    (<wrk-KB-deee-1
+    "*KB - #1 [[https://m.youtube.com/shorts/p8OXssD24kc][YT [shorts]​]] (Deee_Fit)" n
+    "|--------------------------------+------+-------+------|" n
+    "| exercise                       | reps | sets  | rest |" n
+    "|--------------------------------+------+-------+------|" n
+    "| (1) rotational thrusters       | 10   | 3     | 30s  |" n
+    "|--------------------------------+------+-------+------|" n
+    "|                                |      | 25 lb | ''   |" n
+    "|                                |      | 25 lb | ''   |" n
+    "|                                |      | 25 lb | ''   |" n
+    "|--------------------------------+------+-------+------|" n
+    "| (2) hand to hand gorilla squat | 10   | 3     | 30s  |" n
+    "|--------------------------------+------+-------+------|" n
+    "|                                |      | 25 lb | ''   |" n
+    "|                                |      | 25 lb | ''   |" n
+    "|                                |      | 25 lb | ''   |" n
+    "|--------------------------------+------+-------+------|" n
+    "| (3) lunge halo                 | 10   | 3     | 30s  |" n
+    "|--------------------------------+------+-------+------|" n
+    "|                                |      | 25 lb | ''   |" n
+    "|                                |      | 25 lb | ''   |" n
+    "|                                |      | 25 lb | ''   |" n
+    "|--------------------------------+------+-------+------|" n
+    "| (4) rotational pullover        | 10   | 3     | 30s  |" n
+    "|--------------------------------+------+-------+------|" n
+    "|                                |      | 25 lb | ''   |" n
+    "|                                |      | 25 lb | ''   |" n
+    "|                                |      | 25 lb | ''   |" n
+    "|--------------------------------+------+-------+------|" n
+    "| (5) hand to hand curl          | 10   | 3     | 30s  |" n
+    "|--------------------------------+------+-------+------|" n
+    "|                                |      | 25 lb | ''   |" n
+    "|                                |      | 25 lb | ''   |" n
+    "|                                |      | 25 lb | ''   |" n
+    "|--------------------------------+------+-------+------|" n
+    "| *TOTALS* - YT short circuit    |      | reps  |      |" n
+    "|--------------------------------+------+-------+------|" n
+    :ann "Deee_Fit routine #1" n)
+
+
+    (<wrk-KB-deee-2
+    "*KB - #2* [[https://www.youtube.com/shorts/L3pZUPDlt58][YT [shorts]​]] (Deee_Fit)" n
+    "|---------------------------+------+-------+------|" n
+    "| exercise                  | reps | sets  | rest |" n
+    "|---------------------------+------+-------+------|" n
+    "| (1) gorilla swing         |   10 | 3     | 30s  |" n
+    "|---------------------------+------+-------+------|" n
+    "|                           |      | 25 lb | ''   |" n
+    "|                           |      | 25 lb | ''   |" n
+    "|                           |      | 25 lb | ''   |" n
+    "|---------------------------+------+-------+------|" n
+    "| (2) kb clean halo         |   10 | 3     | 30s  |" n
+    "|---------------------------+------+-------+------|" n
+    "| 10 each side              |      | 25 lb | ''   |" n
+    "|                           |      | 25 lb | ''   |" n
+    "|                           |      | 25 lb | ''   |" n
+    "|---------------------------+------+-------+------|" n
+    "| (3) side over shoulder    |   10 | 3     | 30s  |" n
+    "|---------------------------+------+-------+------|" n
+    "| 10 each side              |      | 25 lb | ''   |" n
+    "|                           |      | 25 lb | ''   |" n
+    "|                           |      | 25 lb | ''   |" n
+    "|---------------------------+------+-------+------|" n
+    "| (4) around the body squat |   10 | 3     | 30s  |" n
+    "|---------------------------+------+-------+------|" n
+    "| 10 each side              |      | 25 lb | ''   |" n
+    "|                           |      | 25 lb | ''   |" n
+    "|                           |      | 25 lb | ''   |" n
+    "|---------------------------+------+-------+------|" n
+    "| (5) RDL reverse curl      |   10 | 3     | 30s  |" n
+    "|---------------------------+------+-------+------|" n
+    "|                           |      | 25 lb | ''   |" n
+    "|                           |      | 25 lb | ''   |" n
+    "|                           |      | 25 lb | ''   |" n
+    "|---------------------------+------+-------+------|" n
+    "| *TOTALS* - YT short circuit |    | reps  |      |" n
+    "|---------------------------+------+-------+------|" n
+    :ann "Deee_Fit routine #2" n)
+
+
+    (<wrk-forearm
+    "*FOREARM*" n
+    "|-----------------+------+------|" n
+    "| exercise        | reps | rest |" n
+    "|-----------------+------+------|" n
+    "| (rice) scoop    |  0-0 | ---  |" n
+    "| (rice) rotation |  0-0 | ---  |" n
+    "| (rice) rotation |  0-0 | ---  |" n
+    "|-----------------+------+------|" n
+    "/notes:/" n
+    "- 50-50 :: each arm 50 reps (l50-r50 = left/right arm)" n
+    :ann "Forearm workout table" n)
+#+end_src
+
+** Planned Sections
+*** Linux (Global)
+| VARIATION – Linux | TRIGGER   | USE CASE |
+|-------------------+-----------+----------|
+| Constraints       | <rule-lx- |          |
+
+*** Bash / Zsh
+| VARIATION – BASH/ZSH | TRIGGER   | USE CASE |
+|----------------------+-----------+----------|
+| Constraints          | <rule-sh- |          |
+
+*** Python
+| VARIATION – Python | TRIGGER    | USE CASE                   |
+|--------------------+------------+----------------------------|
+| Default expert     | <py        | General Python questions   |
+| Teaching mode      | <py-learn  | Learning w/ explanations   |
+| Production mode    | <py-prod   | Deploy Code, att to error  |
+| Quick script       | <py-quick  | Quick code, no boilerplate |
+| Code review        | <py-review | Code Review/bug finder     |
+| Constraints        | <rule-py-  |                            |
+
+*** Academics
+| VARIATION – Academics | TRIGGER    | USE CASE |
+|-----------------------+------------+----------|
+| Constraints           | <rule-uni- |          |

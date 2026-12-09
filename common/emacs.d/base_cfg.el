@@ -1813,6 +1813,7 @@
                       (expand-file-name "modules/file-manager.org" user-emacs-directory)
                       (expand-file-name "modules/system.org"   user-emacs-directory)
                       (expand-file-name "modules/musk.org"     user-emacs-directory)
+                      (expand-file-name "tempel-templates.org" user-emacs-directory)
                       (expand-file-name "modules/tools.org"    user-emacs-directory)))
 
 ;; >>> ADD THIS LINE TO TEST <<<
