@@ -115,14 +115,15 @@ n)
 #+end_src
 
 ** Personal
-| OVERVIEW                                   | TRIGGER        |
-|--------------------------------------------+----------------|
-| Problem/Solution                           | <per-pro_sol   |
-| Troubleshoot                               | <per-tro       |
-| In-Depth                                   | <per-idp       |
-| Agenda monthly entry                       | <agenda_month  |
-| Comment rules                              | <per-com_rules |
-| vc/eu AI (Keep eye focus on theme discussed) | <per-vc-eu     |
+| OVERVIEW                      | TRIGGER        |
+|-------------------------------+----------------|
+| Problem/Solution              | <per-pro_sol   |
+| Troubleshoot                  | <per-tro       |
+| In-Depth                      | <per-idp       |
+| Agenda monthly entry          | <agenda_month  |
+| Comment rules                 | <per-com_rules |
+| vc/eu AI (forces AI to focus) | <per-vc-eu     |
+| you/me AI                     |                |
 
 *** Problem/Solution (<per-pro_sol)
 #+begin_src lisp-data
@@ -351,10 +352,21 @@ org-mode
 org-mode
 
 (<per-vc-eu
- "# voce" n
- "(...)" n
+ "# voce" n n
+ "(...)" n n
  "# eu" n
- :ann "Keep eye focus on theme discussed")
+ :ann "Keep AI focused on theme discussed")
+#+end_src
+
+*** you/me AI (<per-you-me)
+#+begin_src lisp-data
+org-mode
+
+(<per-you-me
+ "# you" n n
+ "(...)" n n
+ "# me" n
+ :ann "Keep AI focused on theme discussed")
 #+end_src
 
 ** Trading
@@ -364,61 +376,63 @@ org-mode
 
 *** Trade Review (<tr-review)
 #+begin_src lisp-data
-org-mode
+  org-mode
 
-(<tr-review
- "******* Trade " (p "#" number) ": " (p "TICKER" ticker) n
- "******** Checklist" n
- "*Risk & Sizing*" n
- "- [ ] Position size <= 15% of account & Hard Stop set at ~3% account risk (-20% option)" n
- "- [ ] Position sized strictly to max 3 contracts" n
- "- [ ] Spread visually validated before entry (Ask - Bid <= $0.03)" n n
+  (<tr-review
+   "******* Trade " (p "#" number) ": " (p "TICKER" ticker) n
+   "******** Checklist" n
+   "*Risk & Sizing*" n
+   "- [ ] Position size <= 15% of account & Hard Stop set at ~3% account risk (-20% option)" n
+   "- [ ] Position sized strictly to max 3 contracts" n
+   "- [ ] Spread visually validated before entry (Ask - Bid <= $0.03)" n n
 
- "*Entry & Exit Mechanics*" n
- "- [ ] Entry triggered by clear technical setup (Key Level/ORB + BnR + EMAs aligned)" n
- "- [ ] Hard Stop (OCO/Bracket) placed cleanly at entry (correct offset/qty, no fat-finger)" n
- "- [ ] Profit target / trim levels (or Trail LMT plan) defined BEFORE entry" n
- "- [ ] Exits/trimming executed on strength (TP zones / Trail LMT) or clear structure break" n n
+   "*Entry & Exit Mechanics*" n
+   "- [ ] Entry triggered by clear technical setup (Key Level/ORB + BnR + EMAs aligned)" n
+   "- [ ] Hard Stop (OCO/Bracket) placed cleanly at entry (correct offset/qty, no fat-finger)" n
+   "- [ ] Profit target / trim levels (or Trail LMT plan) defined BEFORE entry" n
+   "- [ ] Hard stopped due to trade failure?" n
+   "- [ ] Exits/trimming executed on strength (TP zones / Trail LMT) or clear structure break" n n
 
- "*Daily Routine & Limits*" n
- "- [ ] Traded strictly inside 90–120 min focus block (or returned via price alert after 30m renewal)" n
- "- [ ] Daily loss limit (-2R) / 3% stop per trade respected" n n
+   "*Daily Routine & Limits*" n
+   "- [ ] Traded strictly inside 90–120 min focus block (or returned via price alert after 30m renewal)" n
+   "- [ ] Daily loss limit (-2R) / 3% stop per trade respected" n n
 
- "*Performance Classification*" n
- "- [ ] System Win (Followed setup & rules, profited — FLAWLESS!)" n
- "- [ ] Intelligent Failure (Followed setup & rules, thesis failed — GOOD DATA!)" n
- "- [ ] Complex Failure (Followed rules, hit by news spike / IBKR glitch / freak chop — NOISE!)" n
- "- [ ] Basic Failure (Rule Break: FOMO, moved/canceled stop, no_tp, wrng_read, tws_err, bad sizing)" n
- "- [ ] If Basic Failure on Stop-Loss (:penalty:): Handwritten Penalty Page Completed?" n n
+   "*Performance Classification*" n
+   "- [ ] System Win (Followed setup & rules, profited — FLAWLESS!)" n
+   "- [ ] Intelligent Failure (Followed setup & rules, thesis failed — GOOD DATA!)" n
+   "- [ ] Complex Failure (Followed rules, hit by news spike / IBKR glitch / freak chop — NOISE!)" n
+   "- [ ] Basic Failure (Rule Break: FOMO, moved/canceled stop, no_tp, wrng_read, tws_err, bad sizing)" n
+   "- [ ] _IF_ Basic Failure on /Stop-Loss/, /Risk Mngmt/, /Break Even Trim/ or /choppy day SELL at high/" n
+   "      *Handwritten Penalty Page Completed?*" n n
 
- "*Psychology & Execution Audit*" n
- "1. Anxiety, rush to enter, or FOMO before order?" n
- "   - [ ] Yes" n
- "   - [ ] No" n
- "2. Moved/canceled Hard Stop, or held partials on hope after structure failed?" n
- "   - [ ] Yes" n
- "   - [ ] No" n
- "3. Influenced by previous P/L (revenge/greed)?" n
- "   - [ ] Yes" n
- "   - [ ] No" n
- "4. Session Diagnosis:" n
- "   - [ ] Technical" n
- "   - [ ] Emotional" n
- "   - [ ] BOTH ABOVE" n
- "   - [ ] Flawless Execution" n
- "5. Entry Origin:" n
- "   - [ ] Personal" n
- "   - [ ] Mentor" n n
+   "*Psychology & Execution Audit*" n
+   "1. Anxiety, rush to enter, or FOMO before order?" n
+   "   - [ ] Yes" n
+   "   - [ ] No" n
+   "2. Moved/canceled Hard Stop, or held partials on hope after structure failed?" n
+   "   - [ ] Yes" n
+   "   - [ ] No" n
+   "3. Influenced by previous P/L (revenge/greed)?" n
+   "   - [ ] Yes" n
+   "   - [ ] No" n
+   "4. Session Diagnosis:" n
+   "   - [ ] Technical" n
+   "   - [ ] Emotional" n
+   "   - [ ] BOTH ABOVE" n
+   "   - [ ] Flawless Execution" n
+   "5. Entry Origin:" n
+   "   - [ ] Personal" n
+   "   - [ ] Mentor" n n
 
- "******** Notes" n
- "/What worked well:/" n
- "1. " n n
+   "******** Notes" n
+   "/What worked well:/" n
+   "1. " n n
 
- "/Where discipline failed:/" n
- "1. " n n
+   "/Where discipline failed:/" n
+   "1. " n n
 
- "/Lesson:/" n
- "1. " n)
+   "/Lesson:/" n
+   "1. " n)
 #+end_src
 
 ** Linux (Org)
@@ -682,27 +696,28 @@ fundamental-mode
 
 *** New Function Formatting Rules (<em-new-funct)
 #+begin_src lisp-data
-fundamental-mode
+  fundamental-mode
 
-(<em-new-funct
- "1. *Top File Comment:* If a file *already* contains a top comment, leave it" n
- "completely *untouched* unless explicitly instructed to re-write top comment." n
- "If the file does *not* have one, add a complete, detailed description of what" n
- "the file does. Never include the 'filename.el' in this top comment." n
- n
- "2. *Function Docstrings:* Every `defun` must have a docstring directly beneath it." n
- "This string must be extremely short, concise, and have *zero punctuation*" n
- "(no periods) at the end to prevent ellipses from triggering in the minibuffer." n
- n
- "3. *End of File Marker:* Every file must end with exactly this formatting:" n
- "`;; filename.el --> END OF FILE` (matching the specific name of the file)." n
- n
- "4. *Summary Format:* After providing the corrected code block, You will list the" n
- "docstrings you wrote/modified in a strict org-table format" n
- "(e.g., `| function-name | description |`) with no quotation marks." n
- n
- "5. *No Hallucinations:* If you lack context or do not know exactly how to proceed" n
- "with a file, YOU WILL STOP and ask you before generating any code." n)
+  (<em-new-funct
+   "1. *Top File Comment:* If a file *already* contains a top comment, leave it" n
+   "completely *untouched* unless explicitly instructed to re-write top comment." n
+   "If the file does *not* have one, add a complete, detailed description of what" n
+   "the file does. Never include the 'filename.el' in this top comment." n
+   n
+   "2. *Function Docstrings:* Every `defun` must have a docstring directly beneath it." n
+   "This string must be extremely short, concise, and have *zero punctuation*" n
+   "(no periods) at the end to prevent ellipses from triggering in the minibuffer." n
+   n
+   "3. *End of File Marker:* Every file must end with exactly this formatting:" n
+   "`;; filename.el --> END OF FILE` (matching the specific name of the file)." n
+   n
+   "4. *Summary Format:* After providing the corrected code block, You will list the" n
+   "docstrings you wrote/modified in a strict org-table format" n
+   "(e.g., `| function-name | description |`) with no quotation marks." n
+   "also remind me to insert this docstring into my 'Emacs Journey' file entry on Custom Functions table"
+   n
+   "5. *No Hallucinations:* If you lack context or do not know exactly how to proceed" n
+   "with a file, YOU WILL STOP and ask you before generating any code." n)
 #+end_src
 
 ** Window Managers (Niri)

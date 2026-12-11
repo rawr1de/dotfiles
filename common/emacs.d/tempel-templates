@@ -272,10 +272,18 @@ org-mode
 org-mode
 
 (<per-vc-eu
- "# voce" n
- "(...)" n
+ "# voce" n n
+ "(...)" n n
  "# eu" n
- :ann "Keep eye focus on theme discussed")
+ :ann "Keep AI focused on theme discussed")
+
+org-mode
+
+(<per-you-me
+ "# you" n n
+ "(...)" n n
+ "# me" n
+ :ann "Keep AI focused on theme discussed")
 
 org-mode
 
@@ -291,6 +299,7 @@ org-mode
  "- [ ] Entry triggered by clear technical setup (Key Level/ORB + BnR + EMAs aligned)" n
  "- [ ] Hard Stop (OCO/Bracket) placed cleanly at entry (correct offset/qty, no fat-finger)" n
  "- [ ] Profit target / trim levels (or Trail LMT plan) defined BEFORE entry" n
+ "- [ ] Hard stopped due to trade failure?" n
  "- [ ] Exits/trimming executed on strength (TP zones / Trail LMT) or clear structure break" n n
 
  "*Daily Routine & Limits*" n
@@ -302,7 +311,8 @@ org-mode
  "- [ ] Intelligent Failure (Followed setup & rules, thesis failed — GOOD DATA!)" n
  "- [ ] Complex Failure (Followed rules, hit by news spike / IBKR glitch / freak chop — NOISE!)" n
  "- [ ] Basic Failure (Rule Break: FOMO, moved/canceled stop, no_tp, wrng_read, tws_err, bad sizing)" n
- "- [ ] If Basic Failure on Stop-Loss (:penalty:): Handwritten Penalty Page Completed?" n n
+ "- [ ] _IF_ Basic Failure on /Stop-Loss/, /Risk Mngmt/, /Break Even Trim/ or /choppy day SELL at high/" n
+ "      *Handwritten Penalty Page Completed?*" n n
 
  "*Psychology & Execution Audit*" n
  "1. Anxiety, rush to enter, or FOMO before order?" n
@@ -543,6 +553,7 @@ fundamental-mode
  "4. *Summary Format:* After providing the corrected code block, You will list the" n
  "docstrings you wrote/modified in a strict org-table format" n
  "(e.g., `| function-name | description |`) with no quotation marks." n
+ "also remind me to insert this docstring into my 'Emacs Journey' file entry on Custom Functions table"
  n
  "5. *No Hallucinations:* If you lack context or do not know exactly how to proceed" n
  "with a file, YOU WILL STOP and ask you before generating any code." n)

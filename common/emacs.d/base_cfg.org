@@ -65,6 +65,7 @@
   (require 'my-window-resizer)
   (require 'my-org-fold-blocks)
   (require 'my-quick-trade-calc)
+  (require 'my-org-checkbox-strike-next)
 
   ;; --- MUSK ---
   ;; open playing track cover art
