@@ -1,0 +1,87 @@
+{
+	"name": "Vimium C",
+	"@time": "12/10/2026, 12:30:07 AM",
+	"time": 1796880607565,
+	"environment": {
+		"extension": "2.13.1",
+		"platform": "linux",
+		"chromium": 156
+	},
+	"exclusionRules": [
+		{
+			"passKeys": "",
+			"pattern": ":https://mail.google.com/"
+		},
+		{
+			"passKeys": "",
+			"pattern": ":https://www.tradingview.com/"
+		},
+		{
+			"passKeys": "",
+			"pattern": ":https://next.vestmarkets.com/"
+		},
+		{
+			"passKeys": "",
+			"pattern": ":https://www.keybr.com/"
+		}
+	],
+	"keyLayout": 2,
+	"keyMappings": [
+		"#!no-check",
+		"# Wipe all Vim defaults",
+		"unmapAll",
+		"",
+		"# 1. Scroll up / down / sideways",
+		"map i scrollUp",
+		"map k scrollDown",
+		"map j scrollLeft",
+		"map l scrollRight",
+		"map I scrollPageUp",
+		"map K scrollPageDown",
+		"",
+		"# 2. Select / click buttons & links",
+		"map f LinkHints.activate",
+		"map g LinkHints.activateOpenInNewTab",
+		"# (Swap to LinkHints.activateOpenInNewForegroundTab if you want Brave to switch to the new tab immediately)",
+		"",
+		"# 3. Jump into AI typing boxes",
+		"map t focusInput",
+		"",
+		"# 4. Find on page",
+		"map / enterFindMode highlight",
+		"map <a-i> performBackwardsFind",
+		"map <a-k> performFind",
+		"",
+		"# Command reference",
+		"map ? showHelp",
+		"",
+		"# Reliable top/bottom scroll (works inside AI chats & nested panels)",
+		"map <home> scrollToTop",
+		"map <end> scrollToBottom",
+		"",
+		"# Enter Visual Mode from Normal mode OR from inside a typing box (:i)",
+		"map v enterVisualMode",
+		"map <a-v> enterVisualMode",
+		"map <a-v:i> enterVisualMode",
+		"",
+		"# Exit Visual Mode with the same Alt+v chord (:v)",
+		"mapKey <a-v:v> <esc>",
+		"",
+		"# Optional: jump right back into the last typing box after exiting",
+		"map <a-t> switchFocus",
+		"",
+		"# Visual Mode movement (xah-fly-keys i/k/j/l)",
+		"mapKey <i:v> k",
+		"mapKey <k:v> j",
+		"mapKey <j:v> h",
+		"# (l already moves right by default)",
+		"",
+		"map <c-s-u> moveTabLeft",
+		"map <c-s-o> moveTabRight",
+		"",
+		"map <c-s-j> previousTab",
+		"map <c-s-l> nextTab",
+		""
+	],
+	"vimSync": true
+}

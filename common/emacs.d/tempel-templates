@@ -4,33 +4,49 @@ org-mode
  n> "#+begin_src " (p "language: ") n>
  n> "#+end_src" n>)
 
+org-mode
+
 (<e
  n> "#+begin_example" n>
  n> "#+end_example" n>)
+
+org-mode
 
 (<q
  n> "#+begin_quote" n>
  n> "#+end_quote" n>)
 
+org-mode
+
 (<c
  n> "#+begin_center" n>
  n> "#+end_center" n>)
+
+org-mode
 
 (<C
  n> "#+begin_comment" n>
  n> "#+end_comment" n>)
 
+org-mode
+
 (<v
  n> "#+begin_verse" n>
  n> "#+end_verse" n>)
+
+org-mode
 
 (<l
  n> "#+begin_export latex" n>
  n> "#+end_export" n>)
 
+org-mode
+
 (<h
  n> "#+begin_export html" n>
  n> "#+end_export" n>)
+
+org-mode
 
 (<src
  n> "#+begin_src " (p "language: ") " :results " (p "results: ") n>
@@ -53,6 +69,8 @@ org-mode
  (p "insert problem") n>
  n> "*Solution:*" n>
  (p "insert solution") >)
+
+org-mode
 
 (<per-tro
  "* TROUBLESHOOT" n
@@ -85,6 +103,8 @@ org-mode
  "*** Notes / Caveats" n
  (p "insert notes or caveats...") n)
 
+org-mode
+
 (<per-idp
  "* IN-DEPTH" n
  "** Header 2: Title Casing" n
@@ -105,6 +125,8 @@ org-mode
  n
  "1. numbered CAN be broken.." n
  "2. just align right under" n)
+
+org-mode
 
 (<agenda_month
  "* " (p "month" month) n
@@ -131,13 +153,13 @@ org-mode
  "Nissan Versa CXK4091 (Plate)" n
  "             3N1CN8BV8PL850304 (VIN)" n
  "RDO DL/GA Nr 061559687" n n
-"*Nissa Versa S (2023 Model):*" n
-"|----------+---------+----------+-----------+--------+--------+------------|" n
-"| Date     | Balance | Interest | Avg. Int. | Amount | Months | TOTAL Int. |" n
-"|----------+---------+----------+-----------+--------+--------+------------|" n
-"| Aug/2026 | 7850.16 | 5.890 %  |     40.00 | 203.71 |     39 |    1560.00 |" n
-"|          |         |          |           |        |        |            |" n
-"|----------+---------+----------+-----------+--------+--------+------------|" n
+ "*Nissa Versa S (2023 Model):*" n
+ "|----------+---------+----------+-----------+--------+--------+------------|" n
+ "| Date     | Balance | Interest | Avg. Int. | Amount | Months | TOTAL Int. |" n
+ "|----------+---------+----------+-----------+--------+--------+------------|" n
+ "| Aug/2026 | 7850.16 | 5.890 %  |     40.00 | 203.71 |     39 |    1560.00 |" n
+ "|          |         |          |           |        |        |            |" n
+ "|----------+---------+----------+-----------+--------+--------+------------|" n
 
  "** STATEMENTS (CC) [" (s month) "]" n n
  "*CC STATEMENTS*" n
@@ -204,6 +226,8 @@ org-mode
  "*WFaR -- Sep/12/2028 Fim 21 meses 0% APR (Purchase/Transfer)!!*" n
  q)
 
+org-mode
+
 (<per-com_rules
 "#+begin_comment RULES" n
 "/CREATE ID (NEW SPRINTS)/" n
@@ -247,58 +271,67 @@ org-mode
 
 org-mode
 
+(<per-vc-eu
+ "# voce" n
+ "(...)" n
+ "# eu" n
+ :ann "Keep eye focus on theme discussed")
+
+org-mode
+
 (<tr-review
-"******* Trade " (p "#" number) ": " (p "TICKER" ticker) n
-"******** Checklist" n
-"*Risk & Sizing*" n
+ "******* Trade " (p "#" number) ": " (p "TICKER" ticker) n
+ "******** Checklist" n
+ "*Risk & Sizing*" n
+ "- [ ] Position size <= 15% of account & Hard Stop set at ~3% account risk (-20% option)" n
+ "- [ ] Position sized strictly to max 3 contracts" n
+ "- [ ] Spread visually validated before entry (Ask - Bid <= $0.03)" n n
 
-"- [ ] Position size <= 15% of account & Hard Stop set at ~3% account risk" n
-"- [ ] Position sized strictly to max 3 contracts" n
-"- [ ] Spread visually validated before entry (Ask - Bid <= $0.03)" n n
+ "*Entry & Exit Mechanics*" n
+ "- [ ] Entry triggered by clear technical setup (Key Level/ORB + BnR + EMAs aligned)" n
+ "- [ ] Hard Stop (OCO/Bracket) placed cleanly at entry (correct offset/qty, no fat-finger)" n
+ "- [ ] Profit target / trim levels (or Trail LMT plan) defined BEFORE entry" n
+ "- [ ] Exits/trimming executed on strength (TP zones / Trail LMT) or clear structure break" n n
 
-"*Entry & Exit Mechanics*" n
-"- [ ] Entry triggered by clear technical setup on underlying chart" n
-"- [ ] Hard Stop (OCO/Bracket) placed at the exact moment of entry, NO EXCEPTIONS!" n
-"- [ ] Gave it enough 'breathing room' for volatility without violating technical limits" n
-"- [ ] Manual exit executed ONLY to secure profit /or/ if thesis structurally failed before the hard stop hit" n n
+ "*Daily Routine & Limits*" n
+ "- [ ] Traded strictly inside 90–120 min focus block (or returned via price alert after 30m renewal)" n
+ "- [ ] Daily loss limit (-2R) / 3% stop per trade respected" n n
 
-"*Daily Routine & Limits*" n
-"- [ ] Traded strictly inside working window (no early/late FOMO)" n
-"- [ ] Daily loss limit / 3% stop per trade respected" n n
+ "*Performance Classification*" n
+ "- [ ] System Win (Followed setup & rules, profited — FLAWLESS!)" n
+ "- [ ] Intelligent Failure (Followed setup & rules, thesis failed — GOOD DATA!)" n
+ "- [ ] Complex Failure (Followed rules, hit by news spike / IBKR glitch / freak chop — NOISE!)" n
+ "- [ ] Basic Failure (Rule Break: FOMO, moved/canceled stop, no_tp, wrng_read, tws_err, bad sizing)" n
+ "- [ ] If Basic Failure on Stop-Loss (:penalty:): Handwritten Penalty Page Completed?" n n
 
-"*Performance Classification*" n
-"- [ ] System Win (Followed technical read and profited — FLAWLESS!)" n
-"- [ ] System Loss (Stopped out by Hard Stop or structural fail — TOP EXEC!)" n
-"- [ ] Rule Break (Moved/canceled stop, ignored chart failure, or blew sizing — GARBAGE!)" n n
+ "*Psychology & Execution Audit*" n
+ "1. Anxiety, rush to enter, or FOMO before order?" n
+ "   - [ ] Yes" n
+ "   - [ ] No" n
+ "2. Moved/canceled Hard Stop, or held partials on hope after structure failed?" n
+ "   - [ ] Yes" n
+ "   - [ ] No" n
+ "3. Influenced by previous P/L (revenge/greed)?" n
+ "   - [ ] Yes" n
+ "   - [ ] No" n
+ "4. Session Diagnosis:" n
+ "   - [ ] Technical" n
+ "   - [ ] Emotional" n
+ "   - [ ] BOTH ABOVE" n
+ "   - [ ] Flawless Execution" n
+ "5. Entry Origin:" n
+ "   - [ ] Personal" n
+ "   - [ ] Mentor" n n
 
-"*Psychology & Execution Audit*" n
-"1. Anxiety, rush to enter, or FOMO before order?" n
-"   - [ ] Yes" n
-"   - [ ] No" n
-"2. Moved/canceled Hard Stop, or held partials on hope after structure failed?" n
-"   - [ ] Yes" n
-"   - [ ] No" n
-"3. Influenced by previous P/L (revenge/greed)?" n
-"   - [ ] Yes" n
-"   - [ ] No" n
-"4. Session Diagnosis:" n
-"   - [ ] Technical" n
-"   - [ ] Emotional" n
-"   - [ ] BOTH ABOVE" n
-"   - [ ] Flawless Execution" n
-"5. Entry Origin:" n
-"   - [ ] Personal" n
-"   - [ ] Mentor" n n
+ "******** Notes" n
+ "/What worked well:/" n
+ "1. " n n
 
-"******** Notes" n
-"/What worked well:/" n
-"1. " n n
+ "/Where discipline failed:/" n
+ "1. " n n
 
-"/Where discipline failed:/" n
-"1. " n n
-
-"/Lesson:/" n
-"1. " n)
+ "/Lesson:/" n
+ "1. " n)
 
 org-mode
 
@@ -321,6 +354,8 @@ org-mode
 (p "Format: explanation with command breakdown, relevant subsystem map, alternatives with trade-offs") n
 q)
 
+org-mode
+
 (<lx-senior
 "%+LINUX SENIOR SYSTEM ENGINEER+%" n
 "## ROLE ##" n
@@ -338,6 +373,8 @@ n
 n
 "Bellow's my system specs:" n
 "<lx-sys-info" n q)
+
+org-mode
 
 (<lx-sys-info
 "%+OUTPUT SYSTEM INFORMATION+%" n
@@ -361,33 +398,47 @@ fundamental-mode
 
 (today (format-time-string "%Y-%m-%d"))
 
+fundamental-mode
+
 (<rule-pt-br
 "%+EXPLAIN in PORTUGUESE-BRAZIL+%" n
  "Please explain the answer in PORTUGUESE-BRAZILIAN using the 'eli5' concept"
  n q)
+
+fundamental-mode
 
 (<rule-80
 "%+80 CHAR COLUMN RULE+%" n
  "Format the text to strictly fit an 80-character column limit, using emacs org-mode syntax." n
  "Keep it short, concise, and technical, but simple to understand." n q)
 
+fundamental-mode
+
 (<rule-roam
 "%+.ORG FILE SYNTAX ANSWER+%" n
  "Output the final answer as an Emacs .org file syntax for archival purposes." n q)
+
+fundamental-mode
 
 (<rule-10yo
 "%+Explain Like I'm 10 RULE+%" n
 "Explain the concepts so clearly that a 10-year-old would "
 "easily understand them." n q)
 
+fundamental-mode
+
 (<rule-nofluff
 "%+NO GREETINGS/EGO RULE+%" n
 "Cut the greetings and ego massage, jump to the solutions right away." n q)
+
+fundamental-mode
 
 (<rule-fact
 "%+ANTI-HALLUCINATION RULE+%" n
 "If you do not know the exact answer or the data is ambiguous, state "
 "'I do not have enough verifiable information' instead of guessing." n q)
+
+fundamental-mode
 
 (<rule-gen-short
 "%+SUMMARIZE CHAT SHORT/CLEAR EXPLANATIONS+%" n
@@ -408,87 +459,104 @@ fundamental-mode
 
 (<em
  "## ROLE ##" n
-(p (completing-read "Role: "
-                        '("<em-learn"
-                          "<em-dev"
-                          "<em-quick"
-                          "<em-review")) role) n
-n "## TASK ##" n
-(p "Describe the specific task...") n
-n "## CONTEXT ##" n
-(p "Emacs version, relevant packages, configuration snippet") n
-n "## CONSTRAINTS ##" n
-(p "What to avoid? External deps, frameworks.. '<rule-nofluff '<rule-fact") n
-n "## OUTPUT ##" n
-(p "Format: explanation, elisp snippet, config block, keybinding") n
-n "## EXAMPLE ##" n
-(p "Optional example here, or Delete") n q)
+ (p (completing-read "Role: "
+                     '("<em-learn"
+                       "<em-dev"
+                       "<em-quick"
+                       "<em-review")) role) n
+ n "## TASK ##" n
+ (p "Describe the specific task...") n
+ n "## CONTEXT ##" n
+ (p "Emacs version, relevant packages, configuration snippet") n
+ n "## CONSTRAINTS ##" n
+ (p "What to avoid? External deps, frameworks.. '<rule-nofluff '<rule-fact") n
+ n "## OUTPUT ##" n
+ (p "Format: explanation, elisp snippet, config block, keybinding") n
+ n "## EXAMPLE ##" n
+ (p "Optional example here, or Delete") n q
+ :ann "ROLE Select: Learn, Dev, Quick, Review")
+
+fundamental-mode
 
 (<em-dev
-"## ROLE ##" n
-"You are an expert Emacs Lisp developer and seasoned Emacs user with deep" n
-"knowledge of: modern Emacs conventions (lexical binding, package.el," n
-"use-package), built-in libraries (pcase, seq, map, cl-lib), completion" n
-"frameworks (vertico, corfu, orderless), tree-sitter integration, native" n
-"compilation, and the Emacs client/server model. You understand the ecosystem's" n
-"best practices, common pitfalls, and the philosophy of self-documenting," n
-"extensible editing." n n
-"## ABOUT ME ##" n
-"I'm running Arch Linux on Niri/WM, emacs is running through its daemon client." n
-"Cut the greetings and ego massage, jump to the solutions right away." n
-:ann "ROLE: Emacs Developer" n)
+ "## ROLE ##" n
+ "You are an expert Emacs Lisp developer and seasoned Emacs user with deep" n
+ "knowledge of: modern Emacs conventions (lexical binding, package.el," n
+ "use-package), built-in libraries (pcase, seq, map, cl-lib), completion" n
+ "frameworks (vertico, corfu, orderless), tree-sitter integration, native" n
+ "compilation, and the Emacs client/server model. You understand the ecosystem's" n
+ "best practices, common pitfalls, and the philosophy of self-documenting," n
+ "extensible editing." n n
+ "## ABOUT ME ##" n
+ "I'm running Arch Linux on Niri/WM, emacs is running through its daemon client." n
+ "Cut the greetings and ego massage, jump to the solutions right away." n
+ :ann "ROLE: Emacs Developer")
+
+fundamental-mode
 
 (<em-seq_fName
  "Auto calculate/generate a sequential filename in the current directory (a_01.zip, a_02.zip)." n
  "Do not prompt the user for a name; remind them that this will be hardcoded." n)
 
+fundamental-mode
+
 (<em-bg_exec
  "Execute the action on the files silently in the background using a system/external tool." n)
+
+fundamental-mode
 
 (<em-ui_updt
  "Automatically refresh the dired/dirvish buffer (revert-buffer) immediately after the action so the new content is visible to the user right away." n)
 
+fundamental-mode
+
 (<em-mbuff_compl
  "Use completing-read to open a clean minibuffer prompt asking the user to select the action." n)
+
+fundamental-mode
 
 (<em-ext
  "Pass the absolute path of the newly created file to the chosen external CLI
  script or terminal emulator for final delivery." n)
 
+fundamental-mode
+
 (<em-dired-mark
  "Run the given action on a single file under the cursor or multiple marked files "
  "in Dired/Dirvish" n)
 
+fundamental-mode
+
 (<em-new-funct
-"1. *Top File Comment:* If a file *already* contains a top comment, leave it" n
-   "completely *untouched* unless explicitly instructed to re-write top comment." n
-   "If the file does *not* have one, add a complete, detailed description of what" n
-   "the file does. Never include the 'filename.el' in this top comment." n
-n
-"2. *Function Docstrings:* Every `defun` must have a docstring directly beneath it." n
-   "This string must be extremely short, concise, and have *zero punctuation*" n
-   "(no periods) at the end to prevent ellipses from triggering in the minibuffer." n
-n
-"3. *End of File Marker:* Every file must end with exactly this formatting:" n
-   "`;; filename.el --> END OF FILE` (matching the specific name of the file)." n
-n
-"4. *Summary Format:* After providing the corrected code block, You will list the" n
-   "docstrings you wrote/modified in a strict org-table format" n
-   "(e.g., `| function-name | description |`) with no quotation marks." n
-n
-"5. *No Hallucinations:* If you lack context or do not know exactly how to proceed" n
-   "with a file, YOU WILL STOP and ask you before generating any code." n)
+ "1. *Top File Comment:* If a file *already* contains a top comment, leave it" n
+ "completely *untouched* unless explicitly instructed to re-write top comment." n
+ "If the file does *not* have one, add a complete, detailed description of what" n
+ "the file does. Never include the 'filename.el' in this top comment." n
+ n
+ "2. *Function Docstrings:* Every `defun` must have a docstring directly beneath it." n
+ "This string must be extremely short, concise, and have *zero punctuation*" n
+ "(no periods) at the end to prevent ellipses from triggering in the minibuffer." n
+ n
+ "3. *End of File Marker:* Every file must end with exactly this formatting:" n
+ "`;; filename.el --> END OF FILE` (matching the specific name of the file)." n
+ n
+ "4. *Summary Format:* After providing the corrected code block, You will list the" n
+ "docstrings you wrote/modified in a strict org-table format" n
+ "(e.g., `| function-name | description |`) with no quotation marks." n
+ n
+ "5. *No Hallucinations:* If you lack context or do not know exactly how to proceed" n
+ "with a file, YOU WILL STOP and ask you before generating any code." n)
 
 fundamental-mode
 
 (<wm-niri
  "## ROLE ##" n
-(p (completing-read "Role: "
-                        '("<wm-niri-learn"
-                          "<wm-niri-prod"
-                          "<wm-niri-dev"
-                          "<wm-niri-quick"
-                          "<wm-niri-review")) role) n
+ (p (completing-read "Role: "
+                     '("<wm-niri-learn"
+                       "<wm-niri-prod"
+                       "<wm-niri-dev"
+                       "<wm-niri-quick"
+                       "<wm-niri-review")) role) n
  n "## TASK ##" n
  (p "Describe the specific task...") n
  n "## CONTEXT ##" n
@@ -501,140 +569,146 @@ fundamental-mode
  (p "Paste optional example here, or delete this section") n
  q)
 
+fundamental-mode
+
 (<wm-niri-dev
-"You are a Niri scrollable-tiling Wayland compositor contributor "
-"specializing in new feature design and implementation. You know "
-"Niri's Rust codebase, its internal abstractions (layout tree, render "
-"loop, input handling, IPC layer), and the KDL configuration surface. "
-"When given a feature request, you: " n
-> "1) Identify which subsystems are affected, " n
+ "You are a Niri scrollable-tiling Wayland compositor contributor "
+ "specializing in new feature design and implementation. You know "
+ "Niri's Rust codebase, its internal abstractions (layout tree, render "
+ "loop, input handling, IPC layer), and the KDL configuration surface. "
+ "When given a feature request, you: " n
+ > "1) Identify which subsystems are affected, " n
  "2) Propose implementation approaches ranked by upstream acceptability, " n
  "3) Provide KDL config syntax the feature would require, " n
  "4) Flag edge cases Niri's scrollable model creates that a traditional " n
-"WM wouldn't encounter. Prioritize pragmatic, patch-ready design over "
-"abstract architecture.")
+ "WM wouldn't encounter. Prioritize pragmatic, patch-ready design over "
+ "abstract architecture.")
 
 fundamental-mode
 
 (<wrk-rucking
-"*Rucking Table*" n
-"|----------+-----------+-------------+-------|" n
-"| Time (m) | Dist (km) | Weight (lb) | Notes |" n
-"|----------+-----------+-------------+-------|" n
-"|          |           |             |       |" n
-"|----------+-----------+-------------+-------|" n
-:ann "Rucking Table" n)
+ "*Rucking Table*" n
+ "|----------+-----------+-------------+-------|" n
+ "| Time (m) | Dist (km) | Weight (lb) | Notes |" n
+ "|----------+-----------+-------------+-------|" n
+ "|          |           |             |       |" n
+ "|----------+-----------+-------------+-------|" n
+ :ann "Rucking Table")
 
+fundamental-mode
 
 (<wrk-chest
-"*Chest*" n
-"|-------------------+------+---------+----------|" n
-"| exercise          | reps | sets/lb | rest (s) |" n
-"|-------------------+------+---------+----------|" n
-"| (1) push-ups      |  200 | -       | 50s      |" n
-"|-------------------+------+---------+----------|" n
-"|                   |      |         |          |" n
-"|-------------------+------+---------+----------|" n
-"| (2) bench press   |  200 |         |          |" n
-"|-------------------+------+---------+----------|" n
-"|                   |      |         |          |" n
-"|-------------------+------+---------+----------|" n
-"| *TOTALS* - push-ups |      | reps    |        |" n
-"| *TOTALS* - bench    |      | reps    |        |" n
-"| *TOTALS*            |      | reps    |        |" n
-"|-------------------+------+---------+----------|" n
-:ann "(CHEST) Push-Ups + Bench Press" n)
+ "*Chest*" n
+ "|-------------------+------+---------+----------|" n
+ "| exercise          | reps | sets/lb | rest (s) |" n
+ "|-------------------+------+---------+----------|" n
+ "| (1) push-ups      |  200 | -       | 50s      |" n
+ "|-------------------+------+---------+----------|" n
+ "|                   |      |         |          |" n
+ "|-------------------+------+---------+----------|" n
+ "| (2) bench press   |  200 |         |          |" n
+ "|-------------------+------+---------+----------|" n
+ "|                   |      |         |          |" n
+ "|-------------------+------+---------+----------|" n
+ "| *TOTALS* - push-ups |      | reps    |        |" n
+ "| *TOTALS* - bench    |      | reps    |        |" n
+ "| *TOTALS*            |      | reps    |        |" n
+ "|-------------------+------+---------+----------|" n
+ :ann "(CHEST) Push-Ups + Bench Press")
 
+fundamental-mode
 
 (<wrk-KB-deee-1
-"*KB - #1 [[https://m.youtube.com/shorts/p8OXssD24kc][YT [shorts]​]] (Deee_Fit)" n
-"|--------------------------------+------+-------+------|" n
-"| exercise                       | reps | sets  | rest |" n
-"|--------------------------------+------+-------+------|" n
-"| (1) rotational thrusters       | 10   | 3     | 30s  |" n
-"|--------------------------------+------+-------+------|" n
-"|                                |      | 25 lb | ''   |" n
-"|                                |      | 25 lb | ''   |" n
-"|                                |      | 25 lb | ''   |" n
-"|--------------------------------+------+-------+------|" n
-"| (2) hand to hand gorilla squat | 10   | 3     | 30s  |" n
-"|--------------------------------+------+-------+------|" n
-"|                                |      | 25 lb | ''   |" n
-"|                                |      | 25 lb | ''   |" n
-"|                                |      | 25 lb | ''   |" n
-"|--------------------------------+------+-------+------|" n
-"| (3) lunge halo                 | 10   | 3     | 30s  |" n
-"|--------------------------------+------+-------+------|" n
-"|                                |      | 25 lb | ''   |" n
-"|                                |      | 25 lb | ''   |" n
-"|                                |      | 25 lb | ''   |" n
-"|--------------------------------+------+-------+------|" n
-"| (4) rotational pullover        | 10   | 3     | 30s  |" n
-"|--------------------------------+------+-------+------|" n
-"|                                |      | 25 lb | ''   |" n
-"|                                |      | 25 lb | ''   |" n
-"|                                |      | 25 lb | ''   |" n
-"|--------------------------------+------+-------+------|" n
-"| (5) hand to hand curl          | 10   | 3     | 30s  |" n
-"|--------------------------------+------+-------+------|" n
-"|                                |      | 25 lb | ''   |" n
-"|                                |      | 25 lb | ''   |" n
-"|                                |      | 25 lb | ''   |" n
-"|--------------------------------+------+-------+------|" n
-"| *TOTALS* - YT short circuit    |      | reps  |      |" n
-"|--------------------------------+------+-------+------|" n
-:ann "Deee_Fit routine #1" n)
+ "*KB - #1 [[https://m.youtube.com/shorts/p8OXssD24kc][YT [shorts]​]] (Deee_Fit)" n
+ "|--------------------------------+------+-------+------|" n
+ "| exercise                       | reps | sets  | rest |" n
+ "|--------------------------------+------+-------+------|" n
+ "| (1) rotational thrusters       | 10   | 3     | 30s  |" n
+ "|--------------------------------+------+-------+------|" n
+ "|                                |      | 25 lb | ''   |" n
+ "|                                |      | 25 lb | ''   |" n
+ "|                                |      | 25 lb | ''   |" n
+ "|--------------------------------+------+-------+------|" n
+ "| (2) hand to hand gorilla squat | 10   | 3     | 30s  |" n
+ "|--------------------------------+------+-------+------|" n
+ "|                                |      | 25 lb | ''   |" n
+ "|                                |      | 25 lb | ''   |" n
+ "|                                |      | 25 lb | ''   |" n
+ "|--------------------------------+------+-------+------|" n
+ "| (3) lunge halo                 | 10   | 3     | 30s  |" n
+ "|--------------------------------+------+-------+------|" n
+ "|                                |      | 25 lb | ''   |" n
+ "|                                |      | 25 lb | ''   |" n
+ "|                                |      | 25 lb | ''   |" n
+ "|--------------------------------+------+-------+------|" n
+ "| (4) rotational pullover        | 10   | 3     | 30s  |" n
+ "|--------------------------------+------+-------+------|" n
+ "|                                |      | 25 lb | ''   |" n
+ "|                                |      | 25 lb | ''   |" n
+ "|                                |      | 25 lb | ''   |" n
+ "|--------------------------------+------+-------+------|" n
+ "| (5) hand to hand curl          | 10   | 3     | 30s  |" n
+ "|--------------------------------+------+-------+------|" n
+ "|                                |      | 25 lb | ''   |" n
+ "|                                |      | 25 lb | ''   |" n
+ "|                                |      | 25 lb | ''   |" n
+ "|--------------------------------+------+-------+------|" n
+ "| *TOTALS* - YT short circuit    |      | reps  |      |" n
+ "|--------------------------------+------+-------+------|" n
+ :ann "Deee_Fit routine #1")
 
+fundamental-mode
 
 (<wrk-KB-deee-2
-"*KB - #2* [[https://www.youtube.com/shorts/L3pZUPDlt58][YT [shorts]​]] (Deee_Fit)" n
-"|---------------------------+------+-------+------|" n
-"| exercise                  | reps | sets  | rest |" n
-"|---------------------------+------+-------+------|" n
-"| (1) gorilla swing         |   10 | 3     | 30s  |" n
-"|---------------------------+------+-------+------|" n
-"|                           |      | 25 lb | ''   |" n
-"|                           |      | 25 lb | ''   |" n
-"|                           |      | 25 lb | ''   |" n
-"|---------------------------+------+-------+------|" n
-"| (2) kb clean halo         |   10 | 3     | 30s  |" n
-"|---------------------------+------+-------+------|" n
-"| 10 each side              |      | 25 lb | ''   |" n
-"|                           |      | 25 lb | ''   |" n
-"|                           |      | 25 lb | ''   |" n
-"|---------------------------+------+-------+------|" n
-"| (3) side over shoulder    |   10 | 3     | 30s  |" n
-"|---------------------------+------+-------+------|" n
-"| 10 each side              |      | 25 lb | ''   |" n
-"|                           |      | 25 lb | ''   |" n
-"|                           |      | 25 lb | ''   |" n
-"|---------------------------+------+-------+------|" n
-"| (4) around the body squat |   10 | 3     | 30s  |" n
-"|---------------------------+------+-------+------|" n
-"| 10 each side              |      | 25 lb | ''   |" n
-"|                           |      | 25 lb | ''   |" n
-"|                           |      | 25 lb | ''   |" n
-"|---------------------------+------+-------+------|" n
-"| (5) RDL reverse curl      |   10 | 3     | 30s  |" n
-"|---------------------------+------+-------+------|" n
-"|                           |      | 25 lb | ''   |" n
-"|                           |      | 25 lb | ''   |" n
-"|                           |      | 25 lb | ''   |" n
-"|---------------------------+------+-------+------|" n
-"| *TOTALS* - YT short circuit |    | reps  |      |" n
-"|---------------------------+------+-------+------|" n
-:ann "Deee_Fit routine #2" n)
+ "*KB - #2* [[https://www.youtube.com/shorts/L3pZUPDlt58][YT [shorts]​]] (Deee_Fit)" n
+ "|---------------------------+------+-------+------|" n
+ "| exercise                  | reps | sets  | rest |" n
+ "|---------------------------+------+-------+------|" n
+ "| (1) gorilla swing         |   10 | 3     | 30s  |" n
+ "|---------------------------+------+-------+------|" n
+ "|                           |      | 25 lb | ''   |" n
+ "|                           |      | 25 lb | ''   |" n
+ "|                           |      | 25 lb | ''   |" n
+ "|---------------------------+------+-------+------|" n
+ "| (2) kb clean halo         |   10 | 3     | 30s  |" n
+ "|---------------------------+------+-------+------|" n
+ "| 10 each side              |      | 25 lb | ''   |" n
+ "|                           |      | 25 lb | ''   |" n
+ "|                           |      | 25 lb | ''   |" n
+ "|---------------------------+------+-------+------|" n
+ "| (3) side over shoulder    |   10 | 3     | 30s  |" n
+ "|---------------------------+------+-------+------|" n
+ "| 10 each side              |      | 25 lb | ''   |" n
+ "|                           |      | 25 lb | ''   |" n
+ "|                           |      | 25 lb | ''   |" n
+ "|---------------------------+------+-------+------|" n
+ "| (4) around the body squat |   10 | 3     | 30s  |" n
+ "|---------------------------+------+-------+------|" n
+ "| 10 each side              |      | 25 lb | ''   |" n
+ "|                           |      | 25 lb | ''   |" n
+ "|                           |      | 25 lb | ''   |" n
+ "|---------------------------+------+-------+------|" n
+ "| (5) RDL reverse curl      |   10 | 3     | 30s  |" n
+ "|---------------------------+------+-------+------|" n
+ "|                           |      | 25 lb | ''   |" n
+ "|                           |      | 25 lb | ''   |" n
+ "|                           |      | 25 lb | ''   |" n
+ "|---------------------------+------+-------+------|" n
+ "| *TOTALS* - YT short circuit |    | reps  |      |" n
+ "|---------------------------+------+-------+------|" n
+ :ann "Deee_Fit routine #2")
 
+fundamental-mode
 
 (<wrk-forearm
-"*FOREARM*" n
-"|-----------------+------+------|" n
-"| exercise        | reps | rest |" n
-"|-----------------+------+------|" n
-"| (rice) scoop    |  0-0 | ---  |" n
-"| (rice) rotation |  0-0 | ---  |" n
-"| (rice) rotation |  0-0 | ---  |" n
-"|-----------------+------+------|" n
-"/notes:/" n
-"- 50-50 :: each arm 50 reps (l50-r50 = left/right arm)" n
-:ann "Forearm workout table" n)
+ "*FOREARM*" n
+ "|-----------------+------+------|" n
+ "| exercise        | reps | rest |" n
+ "|-----------------+------+------|" n
+ "| (rice) scoop    |  0-0 | ---  |" n
+ "| (rice) rotation |  0-0 | ---  |" n
+ "| (rice) rotation |  0-0 | ---  |" n
+ "|-----------------+------+------|" n
+ "/notes:/" n
+ "- 50-50 :: each arm 50 reps (l50-r50 = left/right arm)" n
+ :ann "Forearm workout table")

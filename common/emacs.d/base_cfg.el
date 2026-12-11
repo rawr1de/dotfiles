@@ -46,6 +46,7 @@
 (require 'my-dired-custom-delete)
 (require 'my-window-resizer)
 (require 'my-org-fold-blocks)
+(require 'my-quick-trade-calc)
 
 ;; --- MUSK ---
 ;; open playing track cover art
@@ -384,8 +385,9 @@
           ("eps"  . "zathura")  ("cbz"  . "zathura")  ("cbr"  . "zathura")
 
           ;; --- E-BOOKS (FBReader) ---
-          ("epub" . "FBReader") ("mobi" . "FBReader") ("fb2"  . "FBReader")
-          ("azw3" . "FBReader")
+;; --- E-BOOKS (Calibre) ---
+          ("epub" . "ebook-viewer") ("mobi" . "ebook-viewer") ("fb2"  . "ebook-viewer")
+          ("azw3" . "ebook-viewer")
           )))
 
 (use-package dirvish
@@ -494,6 +496,10 @@
 (use-package emms
   :ensure t
   :demand t
+  :custom-face
+    (emms-playlist-track-face ((t (:foreground unspecified :inherit default))))
+    (emms-playlist-selected-face ((t (:foreground unspecified :inherit (bold font-lock-keyword-face)))))
+    (emms-mark-face ((t (:foreground unspecified :inherit warning))))
   :config
   (require 'emms-setup)
   (require 'emms-player-mpv)
@@ -1678,16 +1684,7 @@
   (define-key z-emms-map (kbd "u") '("sync metadata" . musk-sync-music-metadata))
   (define-key z-emms-map (kbd "e") '("toggle mark-mode" . my-emms-mark-mode-toggle))
 
-(add-hook 'emms-playlist-mode-hook
-      (lambda ()
-        ;; 1. Turn on the current-line highlight
-        (hl-line-mode 1)
-
-        ;; 2. Override the color locally (only in this buffer)
-        (face-remap-add-relative 'hl-line
-                                 :background "#3e4451"
-                                 :foreground "#61afef"
-                                 :weight 'bold)))
+(add-hook 'emms-playlist-mode-hook #'hl-line-mode)
 
 ;; my 'blank slate' keybinds
 (define-key emms-playlist-mode-map (kbd "i")   'previous-line)

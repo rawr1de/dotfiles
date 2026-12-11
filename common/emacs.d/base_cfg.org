@@ -64,6 +64,7 @@
   (require 'my-dired-custom-delete)
   (require 'my-window-resizer)
   (require 'my-org-fold-blocks)
+  (require 'my-quick-trade-calc)
 
   ;; --- MUSK ---
   ;; open playing track cover art
@@ -477,49 +478,50 @@
 *** dired-open
 
 #+begin_src emacs-lisp
-(use-package dired-open
-  :ensure t
-  :config
-  (setq dired-open-extensions
-        '(
-          ;; --- IMAGES (swayimg) ---
-          ("png"  . "swayimg")  ("jpg"  . "swayimg")  ("jpeg" . "swayimg")
-          ("gif"  . "swayimg")  ("bmp"  . "swayimg")  ("ico"  . "swayimg")
-          ("svg"  . "swayimg")  ("webp" . "swayimg")  ("avif" . "swayimg")
-          ("tiff" . "swayimg")  ("tif"  . "swayimg")  ("tga"  . "swayimg")
-          ("heic" . "swayimg")  ("heif" . "swayimg")  ("jxl"  . "swayimg")
+  (use-package dired-open
+    :ensure t
+    :config
+    (setq dired-open-extensions
+          '(
+            ;; --- IMAGES (swayimg) ---
+            ("png"  . "swayimg")  ("jpg"  . "swayimg")  ("jpeg" . "swayimg")
+            ("gif"  . "swayimg")  ("bmp"  . "swayimg")  ("ico"  . "swayimg")
+            ("svg"  . "swayimg")  ("webp" . "swayimg")  ("avif" . "swayimg")
+            ("tiff" . "swayimg")  ("tif"  . "swayimg")  ("tga"  . "swayimg")
+            ("heic" . "swayimg")  ("heif" . "swayimg")  ("jxl"  . "swayimg")
 
-          ;; --- VIDEO (mpv windowed) ---
-          ("mkv"  . "mpv --force-window=yes --keep-open=no")
-          ("mp4"  . "mpv --force-window=yes --keep-open=no")
-          ("avi"  . "mpv --force-window=yes --keep-open=no")
-          ("mov"  . "mpv --force-window=yes --keep-open=no")
-          ("webm" . "mpv --force-window=yes --keep-open=no")
-          ("flv"  . "mpv --force-window=yes --keep-open=no")
-          ("wmv"  . "mpv --force-window=yes --keep-open=no")
-          ("m4v"  . "mpv --force-window=yes --keep-open=no")
-          ("mpg"  . "mpv --force-window=yes --keep-open=no")
-          ("mpeg" . "mpv --force-window=yes --keep-open=no")
-          ("ts"   . "mpv --force-window=yes --keep-open=no")
+            ;; --- VIDEO (mpv windowed) ---
+            ("mkv"  . "mpv --force-window=yes --keep-open=no")
+            ("mp4"  . "mpv --force-window=yes --keep-open=no")
+            ("avi"  . "mpv --force-window=yes --keep-open=no")
+            ("mov"  . "mpv --force-window=yes --keep-open=no")
+            ("webm" . "mpv --force-window=yes --keep-open=no")
+            ("flv"  . "mpv --force-window=yes --keep-open=no")
+            ("wmv"  . "mpv --force-window=yes --keep-open=no")
+            ("m4v"  . "mpv --force-window=yes --keep-open=no")
+            ("mpg"  . "mpv --force-window=yes --keep-open=no")
+            ("mpeg" . "mpv --force-window=yes --keep-open=no")
+            ("ts"   . "mpv --force-window=yes --keep-open=no")
 
-          ;; --- AUDIO (mpv windowed) ---
-          ("mp3"  . "mpv --force-window=yes --gapless-audio=yes")
-          ("flac" . "mpv --force-window=yes --gapless-audio=yes")
-          ("wav"  . "mpv --force-window=yes --gapless-audio=yes")
-          ("ogg"  . "mpv --force-window=yes --gapless-audio=yes")
-          ("opus" . "mpv --force-window=yes --gapless-audio=yes")
-          ("m4a"  . "mpv --force-window=yes --gapless-audio=yes")
-          ("aac"  . "mpv --force-window=yes --gapless-audio=yes")
-          ("alac" . "mpv --force-window=yes --gapless-audio=yes")
+            ;; --- AUDIO (mpv windowed) ---
+            ("mp3"  . "mpv --force-window=yes --gapless-audio=yes")
+            ("flac" . "mpv --force-window=yes --gapless-audio=yes")
+            ("wav"  . "mpv --force-window=yes --gapless-audio=yes")
+            ("ogg"  . "mpv --force-window=yes --gapless-audio=yes")
+            ("opus" . "mpv --force-window=yes --gapless-audio=yes")
+            ("m4a"  . "mpv --force-window=yes --gapless-audio=yes")
+            ("aac"  . "mpv --force-window=yes --gapless-audio=yes")
+            ("alac" . "mpv --force-window=yes --gapless-audio=yes")
 
-          ;; --- DOCUMENTS & COMICS (zathura) ---
-          ("pdf"  . "zathura")  ("djvu" . "zathura")  ("ps"   . "zathura")
-          ("eps"  . "zathura")  ("cbz"  . "zathura")  ("cbr"  . "zathura")
+            ;; --- DOCUMENTS & COMICS (zathura) ---
+            ("pdf"  . "zathura")  ("djvu" . "zathura")  ("ps"   . "zathura")
+            ("eps"  . "zathura")  ("cbz"  . "zathura")  ("cbr"  . "zathura")
 
-          ;; --- E-BOOKS (FBReader) ---
-          ("epub" . "FBReader") ("mobi" . "FBReader") ("fb2"  . "FBReader")
-          ("azw3" . "FBReader")
-          )))
+            ;; --- E-BOOKS (FBReader) ---
+  ;; --- E-BOOKS (Calibre) ---
+            ("epub" . "ebook-viewer") ("mobi" . "ebook-viewer") ("fb2"  . "ebook-viewer")
+            ("azw3" . "ebook-viewer")
+            )))
 #+end_src
 
 *** dirvish
@@ -635,6 +637,10 @@
   (use-package emms
     :ensure t
     :demand t
+    :custom-face
+      (emms-playlist-track-face ((t (:foreground unspecified :inherit default))))
+      (emms-playlist-selected-face ((t (:foreground unspecified :inherit (bold font-lock-keyword-face)))))
+      (emms-mark-face ((t (:foreground unspecified :inherit warning))))
     :config
     (require 'emms-setup)
     (require 'emms-player-mpv)
@@ -2098,16 +2104,7 @@ Packages replacements:
 *** EMMS PLAYLIST BINDS
 
 #+begin_src emacs-lisp
-  (add-hook 'emms-playlist-mode-hook
-        (lambda ()
-          ;; 1. Turn on the current-line highlight
-          (hl-line-mode 1)
-
-          ;; 2. Override the color locally (only in this buffer)
-          (face-remap-add-relative 'hl-line
-                                   :background "#3e4451"
-                                   :foreground "#61afef"
-                                   :weight 'bold)))
+  (add-hook 'emms-playlist-mode-hook #'hl-line-mode)
 
   ;; my 'blank slate' keybinds
   (define-key emms-playlist-mode-map (kbd "i")   'previous-line)
