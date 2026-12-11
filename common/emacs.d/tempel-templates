@@ -272,7 +272,7 @@ org-mode
 org-mode
 
 (<per-vc-eu
- "# voce" n n
+ "# voce" n
  "(...)" n n
  "# eu" n
  :ann "Keep AI focused on theme discussed")
@@ -280,7 +280,7 @@ org-mode
 org-mode
 
 (<per-you-me
- "# you" n n
+ "# you" n
  "(...)" n n
  "# me" n
  :ann "Keep AI focused on theme discussed")
